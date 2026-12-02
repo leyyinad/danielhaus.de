@@ -4,9 +4,13 @@
 
     <p>
       Diese Website ist freie, quelloffene Sofware. Die Quelltexte sind öffentlich und kostenlos
-      unter der <a href="https://opensource.org/license/mit" target="_blank" rel="external noopener"
-        >MIT-Lizenz</a
+      unter der <a
+        href="https://opensource.org/license/mit"
+        target="_blank"
+        rel="external noopener"
       >
+        MIT-Lizenz
+      </a>
       einseh- und weiterverwendbar.
     </p>
 

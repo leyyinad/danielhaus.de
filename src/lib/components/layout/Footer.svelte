@@ -56,16 +56,20 @@
               onfocus={decodeLink}
               onmouseover={decodeLink}
               class="no-spam email"
-              aria-label="E-Mail-Adresse">@</a
-            ><br />
+              aria-label="E-Mail-Adresse"
+            >
+              @
+            </a><br />
             <span>Telefon</span>
             <a
               href="/"
               onfocus={decodeLink}
               onmouseover={decodeLink}
               class="no-spam phone"
-              aria-label="Telefonnummer">&nbsp;</a
+              aria-label="Telefonnummer"
             >
+              &nbsp;
+            </a>
           </p>
 
           <h5>Version</h5>
@@ -75,14 +79,14 @@
         <div class="links">
           <ul>
             <li>
-              <a href="https://github.com/leyyinad" target="_blank" rel="noopener"
-                ><strong>github</strong>.com/leyyinad</a
-              >
+              <a href="https://github.com/leyyinad" target="_blank" rel="noopener">
+                <strong>github</strong>.com/leyyinad
+              </a>
             </li>
             <li>
-              <a href="https://gitlab.com/leyyinad" target="_blank" rel="noopener"
-                ><strong>gitlab</strong>.com/leyyinad</a
-              >
+              <a href="https://gitlab.com/leyyinad" target="_blank" rel="noopener">
+                <strong>gitlab</strong>.com/leyyinad
+              </a>
             </li>
           </ul>
         </div>
