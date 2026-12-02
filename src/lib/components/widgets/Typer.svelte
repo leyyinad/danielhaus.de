@@ -76,9 +76,9 @@
   <span bind:this={container}>{@render children?.()}</span>
 {/if}
 
-<span class="typer"
-  >{@html currentText}{#if showCursor}<i></i>{/if}</span
->
+<span class="typer">
+  {@html currentText}{#if showCursor}<i></i>{/if}
+</span>
 
 <style>
   .typer {
