@@ -2,13 +2,13 @@ import adapter from '@sveltejs/adapter-node';
 import { enhancedImages } from '@sveltejs/enhanced-img';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
+import { svelteTesting } from '@testing-library/svelte/vite';
 import { playwright } from '@vitest/browser-playwright';
 import browserslist from 'browserslist';
 import { browserslistToTargets } from 'lightningcss';
 import glsl from 'vite-plugin-glsl';
-import { defineConfig } from 'vitest/config';
 
-export default defineConfig({
+export default {
   plugins: [
     enhancedImages(),
     sveltekit({
@@ -35,6 +35,8 @@ export default defineConfig({
     projects: [
       {
         extends: './vite.config.ts',
+        plugins: [svelteTesting()],
+
         test: {
           name: 'client',
           browser: {
@@ -57,4 +59,4 @@ export default defineConfig({
       }
     ]
   }
-});
+};

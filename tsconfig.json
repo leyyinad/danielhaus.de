@@ -1,9 +1,15 @@
 {
   "extends": "$app/tsconfig",
   "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
     "rewriteRelativeImportExtensions": true,
     "sourceMap": true,
     "strict": true,
+    "moduleResolution": "bundler",
+    "paths": {
+      "#lib/*": ["./src/lib/*"]
+    },
     "types": ["vite-plugin-glsl/ext", "$app/types"]
   },
   "include": ["src"]
