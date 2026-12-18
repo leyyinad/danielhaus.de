@@ -5,6 +5,10 @@ on:
     branches:
       - release
 
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
   release:
     name: Release
@@ -22,20 +26,33 @@ jobs:
         with:
           fetch-depth: 0
 
-      - run: npm install --no-save @semantic-release/git @semantic-release/changelog
+      - uses: actions/cache@v4
+        with:
+          path: .npm
+          key: npm-${{ hashFiles('package-lock.json') }}
+          restore-keys: npm-
+
+      - run: npm ci
 
       - id: semrel
         run: |
-          SEMREL_OUTPUT=$(npx semantic-release)
-          echo $SEMREL_OUTPUT
-          RELEASE_VERSION=$(echo "$SEMREL_OUTPUT" | awk '/The next release version is/ { print $NF }')
-          echo $RELEASE_VERSION
-          {
-            echo RELEASE_VERSION=$RELEASE_VERSION
-            echo RELEASE_SHA=$(git rev-parse HEAD)
-            echo VERSION_MAJOR=$(echo $RELEASE_VERSION | sed -r 's/([0-9]+)\.[0-9]+\.[0-9]+/\1/')
-            echo VERSION_MAJOR_MINOR=$(echo $RELEASE_VERSION | sed -r 's/([0-9]+\.[0-9]+)\.[0-9]+/\1/')
-          } >> $GITHUB_OUTPUT
+          BEFORE=$(git rev-parse HEAD)
+          npx semantic-release
+          AFTER=$(git rev-parse HEAD)
+          if [ "$BEFORE" = "$AFTER" ]; then
+            echo "RELEASED=false" >> $GITHUB_OUTPUT
+            echo "No releasable commits since last release, skipping."
+          else
+            VERSION=$(node -p "require('./package.json').version")
+            {
+              echo "RELEASED=true"
+              echo "RELEASE_VERSION=$VERSION"
+              echo "RELEASE_SHA=$AFTER"
+              echo "VERSION_MAJOR=${VERSION%%.*}"
+              echo "VERSION_MAJOR_MINOR=$(echo "$VERSION" | cut -d. -f1,2)"
+              echo "BUILD_DATE=$(date -Iminutes)"
+            } >> $GITHUB_OUTPUT
+          fi
 
       - uses: docker/setup-qemu-action@v4
       - uses: docker/setup-buildx-action@v4
@@ -46,13 +63,37 @@ jobs:
           password: ${{ secrets.REGISTRY_TOKEN }}
 
       - uses: docker/build-push-action@v7
+        if: steps.semrel.outputs.RELEASED == 'true'
         with:
           push: true
+          cache-from: type=registry,ref=${{ env.REGISTRY }}/${{ env.GITHUB_REPOSITORY }}:buildcache
+          cache-to: type=registry,ref=${{ env.REGISTRY }}/${{ env.GITHUB_REPOSITORY }}:buildcache,mode=max
           tags: |
             ${{ env.REGISTRY }}/${{ env.GITHUB_REPOSITORY }}:${{ steps.semrel.outputs.RELEASE_VERSION }}
             ${{ env.REGISTRY }}/${{ env.GITHUB_REPOSITORY }}:${{ steps.semrel.outputs.VERSION_MAJOR_MINOR }}
             ${{ env.REGISTRY }}/${{ env.GITHUB_REPOSITORY }}:${{ steps.semrel.outputs.VERSION_MAJOR }}
           build-args: |
             GITHUB_REF_NAME=""
-            GITHUB_SHA=${{ env.GITHUB_SHA }}
+            GITHUB_SHA=${{ steps.semrel.outputs.RELEASE_SHA }}
             GITHUB_RELEASE_VERSION=${{ steps.semrel.outputs.RELEASE_VERSION }}
+            BUILD_DATE=${{ steps.semrel.outputs.BUILD_DATE }}
+
+      - name: Create tag and Forgejo release
+        if: steps.semrel.outputs.RELEASED == 'true'
+        env:
+          VERSION: ${{ steps.semrel.outputs.RELEASE_VERSION }}
+          SHA: ${{ steps.semrel.outputs.RELEASE_SHA }}
+          SERVER: ${{ forge.server_url }}
+        run: |
+          NOTES=$(git log -1 --format='%b' "$SHA")
+          jq -n \
+            --arg tag "v$VERSION" \
+            --arg name "v$VERSION" \
+            --arg body "$NOTES" \
+            --arg target "$SHA" \
+            '{tag_name: $tag, name: $name, body: $body, target_commitish: $target}' | \
+            curl --fail-with-body -sS -X POST \
+              -H "Authorization: token $GITHUB_TOKEN" \
+              -H "Content-Type: application/json" \
+              -d @- \
+              "$SERVER/api/v1/repos/$GITHUB_REPOSITORY/releases"

@@ -9,6 +9,10 @@ on:
     paths-ignore:
       - '.deploy/**'
 
+concurrency:
+  group: ${{ forge.workflow }}-${{ forge.ref }}
+  cancel-in-progress: ${{ forge.event_name == 'pull_request' }}
+
 env:
   PUBLIC_GITHUB_REF_NAME: ${{ forge.ref_name }}
   PUBLIC_GITHUB_SHA: ${{ forge.sha }}
@@ -25,6 +29,11 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/cache@v4
+        with:
+          path: .npm
+          key: npm-${{ hashFiles('package-lock.json') }}
+          restore-keys: npm-
       - run: npm ci
       - run: npm run lint
       - run: npm run check
@@ -63,6 +72,8 @@ jobs:
       - uses: docker/build-push-action@v7
         with:
           push: true
+          cache-from: type=registry,ref=${{ env.REGISTRY }}/${{ env.GITHUB_REPOSITORY }}:buildcache
+          cache-to: type=registry,ref=${{ env.REGISTRY }}/${{ env.GITHUB_REPOSITORY }}:buildcache,mode=max
           tags: |
             ${{ env.REGISTRY }}/${{ env.GITHUB_REPOSITORY }}:${{ steps.tag.outputs.IMAGE_TAG }}
           build-args: |
