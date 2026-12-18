@@ -3,6 +3,7 @@ import type EngineContext from '#lib/engine/context.js';
 import Engine from '#lib/engine/engine.js';
 import BaseObject from '#lib/engine/object.js';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import type Camera from './components/camera/camera';
 
 const createStubDriver = () => ({
   engineContext: undefined as unknown as EngineContext,
@@ -69,14 +70,14 @@ describe('engine', () => {
   });
 
   it('viewport updates the camera aspect and delegates', () => {
-    engine.context.camera = { aspect: 1 } as never;
+    engine.context.camera = { aspect: 1 } as Camera;
     engine.viewport(0, 0, 800, 400);
     expect(engine.context.camera!.aspect).toBe(2);
     expect(driver.viewport).toHaveBeenCalledWith(0, 0, 800, 400);
   });
 
   it('viewport guards against zero height', () => {
-    engine.context.camera = { aspect: 1 } as never;
+    engine.context.camera = { aspect: 1 } as Camera;
     engine.viewport(0, 0, 800, 0);
     expect(engine.context.camera!.aspect).toBe(800);
   });
