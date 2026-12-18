@@ -17,9 +17,7 @@ test('page has expected title and description', async ({ page }) => {
 
 test('hero types the subtitle', async ({ page }) => {
   await page.goto('/');
-
-  // the hero timeline reveals the h2 after 5s, the typer adds ~1.7s
-  await expect(page.locator('h2')).toContainText('Softwareentwickler', { timeout: 15000 });
+  await expect(page.locator('h2')).toContainText('Softwareentwickler');
 });
 
 test('page renders all content sections', async ({ page }) => {
