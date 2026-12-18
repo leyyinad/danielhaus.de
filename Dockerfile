@@ -1,4 +1,4 @@
-FROM node:24-slim AS builder
+FROM node:26-slim AS builder
 RUN ln -sf /usr/share/zoneinfo/Europe/Berlin /etc/timezone
 WORKDIR /app
 COPY package*.json .
@@ -15,7 +15,7 @@ ENV PUBLIC_BUILD_DATE=$BUILD_DATE
 RUN npm run build
 RUN npm prune --omit dev
 
-FROM node:24-slim
+FROM node:26-slim
 RUN ln -sf /usr/share/zoneinfo/Europe/Berlin /etc/timezone
 WORKDIR /app
 COPY --from=builder /app/build build/
