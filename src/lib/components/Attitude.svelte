@@ -1,6 +1,6 @@
 <script lang="ts">
-  import InViewport from './widgets/InViewport.svelte';
-  import Tree from './widgets/Tree.svelte';
+  import InViewport from "./widgets/InViewport.svelte";
+  import Tree from "./widgets/Tree.svelte";
 
   let tree: Tree;
 </script>
@@ -12,18 +12,20 @@
     <div class="columns-2">
       <div class="column">
         <p>
-          Vertrauenswürdigkeit, Qualität und Effizienz sind meine Leitprinzipien. Es ist mir
-          besonders wichtig neben den Erwartungen meiner Klienten auch die eigenen Erwartungen an
-          meine Arbeitsergebnisse stetig zu erfüllen und regelmäßig zu übertreffen. Schnelle
-          Ergebnisse machen einen Unterschied. Daher investiere ich viel Zeit und Energie in
-          Werkzeuge und Automatisierung.
+          Vertrauenswürdigkeit, Qualität und Effizienz sind meine
+          Leitprinzipien. Es ist mir besonders wichtig neben den Erwartungen
+          meiner Klienten auch die eigenen Erwartungen an meine
+          Arbeitsergebnisse stetig zu erfüllen und regelmäßig zu übertreffen.
+          Schnelle Ergebnisse machen einen Unterschied. Daher investiere ich
+          viel Zeit und Energie in Werkzeuge und Automatisierung.
         </p>
 
         <p>
-          Jedes Projekt behandle ich mit größtmöglicher Sorgfalt und Verantwortung. Ich kommuniziere
-          offen und proaktiv. Meine Klienten schätzen meine Zuverlässigkeit, meinen Weitblick und
-          meine Loyalität. Ich bin ein verlässlicher Partner, der neben kurzfristigen Lösungen, vor
-          allem gemeinsamen langfristigen und nachhaltigen Erfolg anstrebt.
+          Jedes Projekt behandle ich mit größtmöglicher Sorgfalt und
+          Verantwortung. Ich kommuniziere offen und proaktiv. Meine Klienten
+          schätzen meine Zuverlässigkeit, meinen Weitblick und meine Loyalität.
+          Ich bin ein verlässlicher Partner, der neben kurzfristigen Lösungen,
+          vor allem gemeinsamen langfristigen und nachhaltigen Erfolg anstrebt.
         </p>
       </div>
     </div>
@@ -40,7 +42,11 @@
     filter: drop-shadow(0 25px 25px rgb(0 0 0 / 0.15));
     border-top: 2px solid black;
     border-bottom: 2px solid black;
-    background-image: linear-gradient(to bottom right, var(--violetshirt-950), black);
+    background-image: linear-gradient(
+      to bottom right,
+      var(--violetshirt-950),
+      black
+    );
     background-color: var(--violetshirt-950);
     padding-top: 2rem;
     padding-bottom: 2rem;

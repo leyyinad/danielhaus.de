@@ -1,5 +1,5 @@
-import type { ReadonlyVec3 } from 'gl-matrix';
-import Mesh from '../../engine/geom/mesh';
+import type { ReadonlyVec3 } from "gl-matrix";
+import Mesh from "../../engine/geom/mesh";
 
 export default class Cube extends Mesh {
   /*
@@ -24,7 +24,7 @@ export default class Cube extends Mesh {
       [0.0, 0.0, 1.0],
       [1.0, 0.0, 1.0],
       [1.0, 1.0, 1.0],
-      [0.0, 1.0, 1.0]
+      [0.0, 1.0, 1.0],
     ] as ReadonlyVec3[];
 
     const ts = [
@@ -39,7 +39,7 @@ export default class Cube extends Mesh {
       [3, 7, 6],
       [3, 6, 2],
       [4, 7, 6],
-      [4, 6, 5]
+      [4, 6, 5],
     ];
 
     const vertices = [];

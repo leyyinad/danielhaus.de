@@ -1,10 +1,14 @@
 <script lang="ts">
-  import { onDestroy, onMount, type Snippet } from 'svelte';
+  import { onDestroy, onMount, type Snippet } from "svelte";
 
   interface Props {
     children: Snippet;
     threshold?: number;
-    viewport?: ({ isInViewport }: { isInViewport: boolean }) => void | undefined;
+    viewport?: ({
+      isInViewport,
+    }: {
+      isInViewport: boolean;
+    }) => void | undefined;
     enter?: () => void | undefined;
     leave?: () => void | undefined;
   }

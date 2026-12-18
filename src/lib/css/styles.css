@@ -1,6 +1,6 @@
-@import 'modern-normalize';
-@import './breakpoints.css';
-@import './colors.css';
+@import "modern-normalize";
+@import "./breakpoints.css";
+@import "./colors.css";
 
 html {
   height: 100%;

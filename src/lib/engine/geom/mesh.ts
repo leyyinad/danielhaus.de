@@ -1,4 +1,4 @@
-import type { ReadonlyVec2, ReadonlyVec3, ReadonlyVec4 } from 'gl-matrix';
+import type { ReadonlyVec2, ReadonlyVec3, ReadonlyVec4 } from "gl-matrix";
 
 export enum BufferType {
   VERTEX,
@@ -12,7 +12,7 @@ export enum BufferType {
   UV6,
   UV7,
   UV8,
-  TRIANGLE
+  TRIANGLE,
 }
 
 export default class Mesh {
@@ -76,7 +76,7 @@ export default class Mesh {
         return this.triangles;
 
       default:
-        throw new Error('Invalid buffer type', type);
+        throw new Error("Invalid buffer type", type);
     }
   }
 
@@ -120,7 +120,9 @@ export default class Mesh {
           return new Float32Array((data as [number, number, number][]).flat());
 
         case BufferType.TANGENT:
-          return new Float32Array((data as [number, number, number, number][]).flat());
+          return new Float32Array(
+            (data as [number, number, number, number][]).flat(),
+          );
 
         case BufferType.UV:
         case BufferType.UV2:

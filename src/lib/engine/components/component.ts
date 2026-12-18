@@ -1,6 +1,6 @@
-import type BaseObject from '../object';
-import type { ComponentConstructor } from '../object';
-import type Transform from './transform';
+import type BaseObject from "../object";
+import type { ComponentConstructor } from "../object";
+import type Transform from "./transform";
 
 export default class Component {
   public baseObject!: BaseObject;
@@ -13,7 +13,9 @@ export default class Component {
     return this.baseObject.tags;
   }
 
-  getComponent<T extends Component>(type: ComponentConstructor<T>): T | undefined {
+  getComponent<T extends Component>(
+    type: ComponentConstructor<T>,
+  ): T | undefined {
     return this.baseObject.getComponent(type);
   }
 }

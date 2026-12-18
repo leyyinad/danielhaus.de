@@ -1,13 +1,13 @@
-import { quat, vec3, type ReadonlyVec3 } from 'gl-matrix';
-import type Component from '../components/component';
-import BaseObject from '../object';
-import type Scene from './scene';
+import { quat, vec3, type ReadonlyVec3 } from "gl-matrix";
+import type Component from "../components/component";
+import BaseObject from "../object";
+import type Scene from "./scene";
 
 export type ComponentConstructor<T extends Component> = new () => T;
 
 export type ComponentSpecWithConfig<T extends Component> = [
   ComponentConstructor<T>,
-  { [key: string]: unknown }
+  { [key: string]: unknown },
 ];
 
 export type ComponentSpec<T extends Component> =
@@ -27,7 +27,7 @@ export const createObject = (spec: BaseObjectSpec) => {
   const obj = new BaseObject();
 
   obj.scene = spec.scene;
-  obj.name = spec.name ?? 'Base Object';
+  obj.name = spec.name ?? "Base Object";
 
   spec.components?.forEach((c) => {
     let constr: ComponentConstructor<Component>;

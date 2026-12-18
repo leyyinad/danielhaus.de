@@ -1,9 +1,9 @@
-import Transform, { PI_BY_180 } from '#lib/engine/components/transform.js';
-import { mat4, quat, vec3 } from 'gl-matrix';
-import { describe, expect, it } from 'vitest';
+import Transform, { PI_BY_180 } from "#lib/engine/components/transform.js";
+import { mat4, quat, vec3 } from "gl-matrix";
+import { describe, expect, it } from "vitest";
 
-describe('transform', () => {
-  it('initializes', () => {
+describe("transform", () => {
+  it("initializes", () => {
     const transform = new Transform();
 
     const zero = vec3.create();
@@ -18,7 +18,7 @@ describe('transform', () => {
     expect(transform.matrix).toEqual(mat4.create());
   });
 
-  it('scales', () => {
+  it("scales", () => {
     const transform = new Transform();
 
     transform.scale = [2.0, 2.0, 2.0];
@@ -41,16 +41,16 @@ describe('transform', () => {
         0.0,
         0.0,
         0.0,
-        1.0
-      )
+        1.0,
+      ),
     );
   });
 
-  it('exports PI_BY_180', () => {
+  it("exports PI_BY_180", () => {
     expect(PI_BY_180).toBe(Math.PI / 180.0);
   });
 
-  it('keeps the same instances when assigning equal values', () => {
+  it("keeps the same instances when assigning equal values", () => {
     const transform = new Transform();
 
     const position = transform.position;
@@ -66,7 +66,7 @@ describe('transform', () => {
     expect(transform.scale).toBe(scale);
   });
 
-  it('syncs position and localPosition without a parent', () => {
+  it("syncs position and localPosition without a parent", () => {
     const transform = new Transform();
 
     transform.position = vec3.fromValues(1, 2, 3);
@@ -76,7 +76,7 @@ describe('transform', () => {
     expect(transform.position).toEqual(vec3.fromValues(4, 5, 6));
   });
 
-  it('offsets position and localPosition by the parent', () => {
+  it("offsets position and localPosition by the parent", () => {
     const parent = new Transform();
     const child = new Transform();
 
@@ -90,7 +90,7 @@ describe('transform', () => {
     expect(child.position).toEqual(vec3.fromValues(1, 1, 0));
   });
 
-  it('translate adds to the position', () => {
+  it("translate adds to the position", () => {
     const transform = new Transform();
 
     transform.position = vec3.fromValues(1, 1, 1);
@@ -99,7 +99,7 @@ describe('transform', () => {
     expect(transform.position).toEqual(vec3.fromValues(2, 3, 4));
   });
 
-  it('ignores zero rotations', () => {
+  it("ignores zero rotations", () => {
     const transform = new Transform();
     const rotation = transform.rotation;
 
@@ -111,7 +111,7 @@ describe('transform', () => {
     expect(transform.rotation).toEqual(quat.create());
   });
 
-  it('rotates around each axis in degrees', () => {
+  it("rotates around each axis in degrees", () => {
     const x = new Transform();
     x.rotateX(90);
     const qx = quat.create();
@@ -131,7 +131,7 @@ describe('transform', () => {
     expect(z.rotation).toEqual(qz);
   });
 
-  it('caches the matrix and updates it in place', () => {
+  it("caches the matrix and updates it in place", () => {
     const transform = new Transform();
 
     const first = transform.matrix;
@@ -144,13 +144,18 @@ describe('transform', () => {
     expect(second[12]).toBe(1);
   });
 
-  it('decomposes an assigned matrix', () => {
+  it("decomposes an assigned matrix", () => {
     const transform = new Transform();
 
     const m = mat4.create();
     const q = quat.create();
     quat.rotateY(q, q, Math.PI / 2);
-    mat4.fromRotationTranslationScale(m, q, vec3.fromValues(2, 3, 4), vec3.fromValues(1, 2, 1));
+    mat4.fromRotationTranslationScale(
+      m,
+      q,
+      vec3.fromValues(2, 3, 4),
+      vec3.fromValues(1, 2, 1),
+    );
 
     transform.matrix = m;
 
@@ -165,7 +170,7 @@ describe('transform', () => {
     expect(transform.localPosition).toEqual(vec3.create());
   });
 
-  it('ignores an equal matrix, keeping pending changes', () => {
+  it("ignores an equal matrix, keeping pending changes", () => {
     const transform = new Transform();
 
     transform.translate(1, 0, 0);
@@ -180,7 +185,7 @@ describe('transform', () => {
     expect(transform.matrix[14]).toBe(1);
   });
 
-  it('lookAt turns the transform towards a point', () => {
+  it("lookAt turns the transform towards a point", () => {
     const transform = new Transform();
     const eye = vec3.fromValues(1, 2, 3);
     const center = vec3.fromValues(0, 0, 0);

@@ -1,9 +1,9 @@
-import Renderer from '#lib/engine/components/renderer/renderer.js';
-import ScriptBehaviour from '#lib/engine/components/script-behaviour.js';
-import { Camera } from '#lib/engine/index.js';
-import Time from '#lib/engine/time.js';
-import CameraScript from './camera-script';
-import CubeScript from './cube-script';
+import Renderer from "#lib/engine/components/renderer/renderer.js";
+import ScriptBehaviour from "#lib/engine/components/script-behaviour.js";
+import { Camera } from "#lib/engine/index.js";
+import Time from "#lib/engine/time.js";
+import CameraScript from "./camera-script";
+import CubeScript from "./cube-script";
 
 export default class CubeRootScript extends ScriptBehaviour {
   prevStepTime = 0;
@@ -29,7 +29,9 @@ export default class CubeRootScript extends ScriptBehaviour {
       invisibleChildren[0].enabled = true;
 
       if (invisibleChildren.length === 1) {
-        this.baseObject.getComponentsInChildren(CubeScript).forEach((cs) => cs.enable());
+        this.baseObject
+          .getComponentsInChildren(CubeScript)
+          .forEach((cs) => cs.enable());
 
         Camera.main?.getComponent(CameraScript)?.enable();
         this.disable();

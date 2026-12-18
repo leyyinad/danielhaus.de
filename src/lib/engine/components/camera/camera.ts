@@ -1,6 +1,6 @@
-import Engine from '#lib/engine/engine.js';
-import { mat4 } from 'gl-matrix';
-import Behaviour from '../behaviour';
+import Engine from "#lib/engine/engine.js";
+import { mat4 } from "gl-matrix";
+import Behaviour from "../behaviour";
 
 export default class Camera extends Behaviour {
   public fieldOfView = (45 * Math.PI) / 180;
@@ -34,6 +34,12 @@ export default class Camera extends Behaviour {
   }
 
   private update() {
-    mat4.perspective(this._projection, this.fieldOfView, this.aspect, this.zNear, this.zFar);
+    mat4.perspective(
+      this._projection,
+      this.fieldOfView,
+      this.aspect,
+      this.zNear,
+      this.zFar,
+    );
   }
 }

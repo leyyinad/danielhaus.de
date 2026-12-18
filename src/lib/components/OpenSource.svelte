@@ -3,8 +3,8 @@
     <h4>Open Source</h4>
 
     <p>
-      Diese Website ist freie, quelloffene Sofware. Die Quelltexte sind öffentlich und kostenlos
-      unter der <a
+      Diese Website ist freie, quelloffene Sofware. Die Quelltexte sind
+      öffentlich und kostenlos unter der <a
         href="https://opensource.org/license/mit"
         target="_blank"
         rel="external noopener"
@@ -15,7 +15,11 @@
     </p>
 
     <p>
-      <a href="https://github.com/leyyinad/danielhaus.de" target="_blank" rel="external noopener">
+      <a
+        href="https://github.com/leyyinad/danielhaus.de"
+        target="_blank"
+        rel="external noopener"
+      >
         https://github.com/<strong>leyyinad/danielhaus.de</strong>
       </a>
     </p>
@@ -70,7 +74,8 @@
   }
 
   h4 {
-    filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.1)) drop-shadow(0 1px 1px rgb(0 0 0 / 0.06));
+    filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.1))
+      drop-shadow(0 1px 1px rgb(0 0 0 / 0.06));
     margin-top: 1.25rem;
     margin-bottom: 1rem;
     color: var(--violetshirt-300);

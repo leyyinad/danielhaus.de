@@ -1,4 +1,4 @@
-import Clip, { type ClipDesc, type ClipState } from './clip';
+import Clip, { type ClipDesc, type ClipState } from "./clip";
 
 export default class Track {
   public clips: Clip<ClipState>[] = [];
@@ -9,7 +9,7 @@ export default class Track {
     start: number,
     end: number,
     stateBegin: T,
-    stateEnd?: T
+    stateEnd?: T,
   ): Clip<T> {
     const clip = new Clip(start, end, stateBegin, stateEnd);
     this.clips.push(clip);
@@ -19,7 +19,7 @@ export default class Track {
 
   public addClips<T extends ClipState>(...descs: ClipDesc<T>[]): Clip<T>[] {
     return descs.map(([start, end, stateBegin, stateEnd]) =>
-      this.addClip(start, end, stateBegin, stateEnd)
+      this.addClip(start, end, stateBegin, stateEnd),
     );
   }
 

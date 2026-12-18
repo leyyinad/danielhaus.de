@@ -1,5 +1,5 @@
 <script lang="ts">
-  import projects from '../projects.json';
+  import projects from "../projects.json";
 </script>
 
 <section>
@@ -11,7 +11,9 @@
         <li>
           <span class="title">
             {#if project.url}
-              <a href={project.url} target="_blank" rel="external noopener">{project.title}</a>
+              <a href={project.url} target="_blank" rel="external noopener">
+                {project.title}
+              </a>
             {:else}
               {project.title}
             {/if}
@@ -25,7 +27,7 @@
 
 <style>
   section {
-    background-image: url('../images/holz.jpg');
+    background-image: url("../images/holz.jpg");
     background-size: cover;
     background-color: #220d08;
     color: var(--bluebirth-50);
@@ -42,7 +44,8 @@
 
   h4 {
     opacity: 0.8;
-    filter: drop-shadow(0 20px 13px rgb(0 0 0 / 0.03)) drop-shadow(0 8px 5px rgb(0 0 0 / 0.08));
+    filter: drop-shadow(0 20px 13px rgb(0 0 0 / 0.03))
+      drop-shadow(0 8px 5px rgb(0 0 0 / 0.08));
     margin-top: 0;
     margin-bottom: 2rem;
     font-weight: 900;

@@ -1,5 +1,5 @@
-import { BufferType } from '../../../engine/geom/mesh';
-import type Mesh from '../../geom/mesh';
+import { BufferType } from "../../../engine/geom/mesh";
+import type Mesh from "../../geom/mesh";
 
 export default class BufferMap<T> {
   private map: Map<Mesh, Map<BufferType, T>> = new Map();

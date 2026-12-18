@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
-  import { sineIn } from 'svelte/easing';
-  import { draw } from 'svelte/transition';
+  import { onMount } from "svelte";
+  import { sineIn } from "svelte/easing";
+  import { draw } from "svelte/transition";
 
   interface Props {
     opacity?: number | undefined;

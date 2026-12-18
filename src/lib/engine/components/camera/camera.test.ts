@@ -1,8 +1,8 @@
-import Camera from '#lib/engine/components/camera/camera.js';
-import type EngineContext from '#lib/engine/context.js';
-import Engine from '#lib/engine/engine.js';
-import { mat4 } from 'gl-matrix';
-import { describe, expect, it, vi } from 'vitest';
+import Camera from "#lib/engine/components/camera/camera.js";
+import type EngineContext from "#lib/engine/context.js";
+import Engine from "#lib/engine/engine.js";
+import { mat4 } from "gl-matrix";
+import { describe, expect, it, vi } from "vitest";
 
 const createStubDriver = () => ({
   engineContext: undefined as unknown as EngineContext,
@@ -13,11 +13,11 @@ const createStubDriver = () => ({
   clear: vi.fn(),
   render: vi.fn(),
   run: vi.fn(),
-  loop: vi.fn()
+  loop: vi.fn(),
 });
 
-describe('camera', () => {
-  it('main is undefined and use() is a no-op without an active engine', () => {
+describe("camera", () => {
+  it("main is undefined and use() is a no-op without an active engine", () => {
     expect(Camera.main).toBeUndefined();
 
     const cam = new Camera();
@@ -25,7 +25,7 @@ describe('camera', () => {
     expect(Camera.main).toBeUndefined();
   });
 
-  it('the first camera becomes main automatically', () => {
+  it("the first camera becomes main automatically", () => {
     const engine = new Engine(createStubDriver());
     const cam = new Camera();
 
@@ -33,7 +33,7 @@ describe('camera', () => {
     expect(Camera.main).toBe(cam);
   });
 
-  it('later cameras only become main when used', () => {
+  it("later cameras only become main when used", () => {
     new Engine(createStubDriver());
 
     const first = new Camera();
@@ -45,7 +45,7 @@ describe('camera', () => {
     expect(Camera.main).toBe(second);
   });
 
-  it('projection is a perspective matrix of its parameters', () => {
+  it("projection is a perspective matrix of its parameters", () => {
     new Engine(createStubDriver());
     const cam = new Camera();
 
@@ -62,7 +62,7 @@ describe('camera', () => {
     expect(mat4.equals(cam.projection, expected)).toBe(true);
   });
 
-  it('projection recomputes on every access', () => {
+  it("projection recomputes on every access", () => {
     new Engine(createStubDriver());
     const cam = new Camera();
 

@@ -1,9 +1,12 @@
 <script lang="ts">
-  import { browser } from '$app/env';
-  import { zero } from '#lib/led-anim/index.js';
-  import type { LedAnimComponentConfig, LedAnimGeneratorComponent } from '#lib/led-anim/types.js';
-  import { OFF, ON } from '#lib/led-anim/utils.js';
-  import { onDestroy, onMount } from 'svelte';
+  import { browser } from "$app/env";
+  import { zero } from "#lib/led-anim/index.js";
+  import type {
+    LedAnimComponentConfig,
+    LedAnimGeneratorComponent,
+  } from "#lib/led-anim/types.js";
+  import { OFF, ON } from "#lib/led-anim/utils.js";
+  import { onDestroy, onMount } from "svelte";
 
   export let width = 8;
   export let height = 8;
@@ -34,7 +37,7 @@
   }
 
   const init = (canvas: HTMLCanvasElement) => {
-    context = canvas.getContext('2d')!;
+    context = canvas.getContext("2d")!;
 
     canvas.width = resX;
     canvas.height = resY;
@@ -54,7 +57,7 @@
       time: time - offset,
       t: time * 0.001,
       i: 0,
-      start: 0
+      start: 0,
     };
 
     for (let i = 0; i < count; i++) {

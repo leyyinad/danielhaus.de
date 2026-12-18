@@ -1,4 +1,4 @@
-import type EngineContext from '../context';
+import type EngineContext from "../context";
 
 export default interface RenderDriver {
   engineContext: EngineContext;

@@ -1,6 +1,6 @@
-import type Clip from './clip';
-import type { ClipDesc, ClipState } from './clip';
-import Track from './track';
+import type Clip from "./clip";
+import type { ClipDesc, ClipState } from "./clip";
+import Track from "./track";
 
 export type TimelineTrackState = { [key: string]: object };
 export type TimelineState = { [key: string]: TimelineTrackState };
@@ -14,13 +14,13 @@ export default class Timeline {
     }
   }
 
-  public addTrack(key: string = ''): Track {
+  public addTrack(key: string = ""): Track {
     if (!key) {
       key = `track-${this.tracks.length}`;
     }
 
     while (key in this.tracks) {
-      key += '-copy';
+      key += "-copy";
     }
 
     const track = new Track(key);
@@ -33,12 +33,14 @@ export default class Timeline {
     start: number,
     end: number,
     stateBegin: T,
-    stateEnd?: T
+    stateEnd?: T,
   ): Clip<T> {
     return this.track(track)!.addClip(start, end, stateBegin, stateEnd);
   }
 
-  public addClips<T extends ClipState>(descs: { [track: string]: ClipDesc<T>[] }): Clip<T>[] {
+  public addClips<T extends ClipState>(descs: {
+    [track: string]: ClipDesc<T>[];
+  }): Clip<T>[] {
     let clips: Clip<T>[] = [];
     for (const [track, trackDescs] of Object.entries(descs)) {
       clips = clips.concat(this.track(track)!.addClips(...trackDescs));

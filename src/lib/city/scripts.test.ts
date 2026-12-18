@@ -1,12 +1,12 @@
-import CameraScript from '#lib/city/scripts/camera-script.js';
-import CubeRootScript from '#lib/city/scripts/cube-root-script.js';
-import CubeScript from '#lib/city/scripts/cube-script.js';
-import MeshRenderer from '#lib/engine/components/renderer/mesh-renderer.js';
-import type EngineContext from '#lib/engine/context.js';
-import Engine from '#lib/engine/engine.js';
-import { Camera } from '#lib/engine/index.js';
-import BaseObject from '#lib/engine/object.js';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import CameraScript from "#lib/city/scripts/camera-script.js";
+import CubeRootScript from "#lib/city/scripts/cube-root-script.js";
+import CubeScript from "#lib/city/scripts/cube-script.js";
+import MeshRenderer from "#lib/engine/components/renderer/mesh-renderer.js";
+import type EngineContext from "#lib/engine/context.js";
+import Engine from "#lib/engine/engine.js";
+import { Camera } from "#lib/engine/index.js";
+import BaseObject from "#lib/engine/object.js";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const createStubDriver = () => ({
   engineContext: undefined as unknown as EngineContext,
@@ -17,17 +17,17 @@ const createStubDriver = () => ({
   clear: vi.fn(),
   render: vi.fn(),
   run: vi.fn(),
-  loop: vi.fn()
+  loop: vi.fn(),
 });
 
-describe('camera script', () => {
+describe("camera script", () => {
   let engine: Engine;
 
   beforeEach(() => {
     engine = new Engine(createStubDriver());
   });
 
-  it('moves the camera to its z offset on start', () => {
+  it("moves the camera to its z offset on start", () => {
     const obj = new BaseObject();
     obj.transform.position = [1, 2, 3];
 
@@ -39,7 +39,7 @@ describe('camera script', () => {
     expect(Array.from(obj.transform.position)).toEqual([1, 2, -12]);
   });
 
-  it('records the offset on the first update', () => {
+  it("records the offset on the first update", () => {
     engine.context.time.time = 1000;
 
     const script = new CameraScript();
@@ -51,7 +51,7 @@ describe('camera script', () => {
     expect(script.transform.position[2]).toBe(0);
   });
 
-  it('drifts the camera forward over time', () => {
+  it("drifts the camera forward over time", () => {
     const script = new CameraScript();
     new BaseObject().addComponent(script);
 
@@ -65,18 +65,18 @@ describe('camera script', () => {
   });
 });
 
-describe('cube script', () => {
+describe("cube script", () => {
   let engine: Engine;
 
   beforeEach(() => {
     engine = new Engine(createStubDriver());
   });
 
-  it('is disabled by default', () => {
+  it("is disabled by default", () => {
     expect(new CubeScript().enabled).toBe(false);
   });
 
-  it('records the offset on the first update', () => {
+  it("records the offset on the first update", () => {
     engine.context.time.time = 100;
 
     const script = new CubeScript();
@@ -87,7 +87,7 @@ describe('cube script', () => {
     expect(script.offset).toBe(100);
   });
 
-  it('recycles the cube once it passes the camera', () => {
+  it("recycles the cube once it passes the camera", () => {
     // t = 30 -> camPos = 3 -> cube z (0) > -3 -> translate by -16
     engine.context.time.time = 30100;
 
@@ -103,7 +103,7 @@ describe('cube script', () => {
     expect(obj.transform.position[2]).toBe(-16);
   });
 
-  it('keeps cubes that are still ahead of the camera', () => {
+  it("keeps cubes that are still ahead of the camera", () => {
     // t = 2 -> camPos = -11 -> cube z (0) > 11 is false
     engine.context.time.time = 2100;
 
@@ -120,7 +120,7 @@ describe('cube script', () => {
   });
 });
 
-describe('cube root script', () => {
+describe("cube root script", () => {
   let engine: Engine;
 
   const setup = () => {
@@ -156,7 +156,7 @@ describe('cube root script', () => {
     engine = new Engine(createStubDriver());
   });
 
-  it('initializes with the current time', () => {
+  it("initializes with the current time", () => {
     engine.context.time.time = 50;
 
     const { rootScript } = setup();
@@ -165,7 +165,7 @@ describe('cube root script', () => {
     expect(rootScript.prevStepTime).toBe(50);
   });
 
-  it('skips steps shorter than 5 ms', () => {
+  it("skips steps shorter than 5 ms", () => {
     engine.context.time.time = 50;
 
     const { rootScript, makeCube } = setup();
@@ -180,7 +180,7 @@ describe('cube root script', () => {
     expect(renderer.enabled).toBe(false);
   });
 
-  it('enables the furthest invisible renderer first', () => {
+  it("enables the furthest invisible renderer first", () => {
     engine.context.time.time = 50;
 
     const { rootScript, makeCube } = setup();
@@ -197,7 +197,7 @@ describe('cube root script', () => {
     expect(near.renderer.enabled).toBe(false);
   });
 
-  it('activates all scripts when the last renderer appears', () => {
+  it("activates all scripts when the last renderer appears", () => {
     engine.context.time.time = 50;
 
     const { rootScript, cameraScript, makeCube } = setup();

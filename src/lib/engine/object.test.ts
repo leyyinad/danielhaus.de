@@ -1,13 +1,13 @@
-import Camera from '#lib/engine/components/camera/camera.js';
-import ScriptBehaviour from '#lib/engine/components/script-behaviour.js';
-import Transform from '#lib/engine/components/transform.js';
-import Engine from '#lib/engine/engine.js';
-import BaseObject from '#lib/engine/object.js';
-import { beforeEach, describe, expect, it } from 'vitest';
+import Camera from "#lib/engine/components/camera/camera.js";
+import ScriptBehaviour from "#lib/engine/components/script-behaviour.js";
+import Transform from "#lib/engine/components/transform.js";
+import Engine from "#lib/engine/engine.js";
+import BaseObject from "#lib/engine/object.js";
+import { beforeEach, describe, expect, it } from "vitest";
 
 class Widget extends BaseObject {}
 
-describe('object', () => {
+describe("object", () => {
   let engine: Engine;
 
   beforeEach(() => {
@@ -20,19 +20,19 @@ describe('object', () => {
       clear: () => {},
       render: () => {},
       run: () => {},
-      loop: () => {}
+      loop: () => {},
     });
   });
 
-  it('throws without an active engine', () => {
+  it("throws without an active engine", () => {
     Engine.currentContext = undefined;
-    expect(() => new BaseObject()).toThrow('No active engine.');
+    expect(() => new BaseObject()).toThrow("No active engine.");
   });
 
-  it('initializes with a transform and registers itself in the context', () => {
+  it("initializes with a transform and registers itself in the context", () => {
     const obj = new BaseObject();
 
-    expect(obj.name).toBe('BaseObject');
+    expect(obj.name).toBe("BaseObject");
     expect(obj.transform).toBeInstanceOf(Transform);
     expect(obj.components).toEqual([obj.transform]);
     expect(obj.tags).toEqual([]);
@@ -41,31 +41,31 @@ describe('object', () => {
     expect(engine.context.objects).toContain(obj);
   });
 
-  it('uses the constructor name', () => {
+  it("uses the constructor name", () => {
     const widget = new Widget();
-    expect(widget.name).toBe('Widget');
+    expect(widget.name).toBe("Widget");
   });
 
-  it('finds children by parent transform', () => {
+  it("finds children by parent transform", () => {
     const parent = new BaseObject();
-    parent.name = 'parent';
+    parent.name = "parent";
     const child = new BaseObject();
-    child.name = 'child';
+    child.name = "child";
     child.transform.parent = parent.transform;
 
     expect(parent.children).toEqual([child]);
     expect(child.children).toEqual([]);
   });
 
-  it('finds objects by name', () => {
+  it("finds objects by name", () => {
     const obj = new BaseObject();
-    obj.name = 'searchable';
+    obj.name = "searchable";
 
-    expect(BaseObject.find('searchable')).toBe(obj);
-    expect(BaseObject.find('missing')).toBeUndefined();
+    expect(BaseObject.find("searchable")).toBe(obj);
+    expect(BaseObject.find("missing")).toBeUndefined();
   });
 
-  it('adds components and links them back to the object', () => {
+  it("adds components and links them back to the object", () => {
     const obj = new BaseObject();
     const behaviour = new ScriptBehaviour();
 
@@ -78,7 +78,7 @@ describe('object', () => {
     expect(obj.components).toHaveLength(3);
   });
 
-  it('gets components by type', () => {
+  it("gets components by type", () => {
     const obj = new BaseObject();
     const behaviour = new ScriptBehaviour();
     obj.addComponent(behaviour);
@@ -89,7 +89,7 @@ describe('object', () => {
     expect(obj.getComponents(ScriptBehaviour)).toEqual([behaviour]);
   });
 
-  it('gets components in children recursively', () => {
+  it("gets components in children recursively", () => {
     const parent = new BaseObject();
     const child = new BaseObject();
     const grandChild = new BaseObject();
@@ -102,7 +102,12 @@ describe('object', () => {
     parent.addComponent(parentScript);
     child.addComponent(childScript);
 
-    expect(parent.getComponentsInChildren(ScriptBehaviour)).toEqual([parentScript, childScript]);
-    expect(child.getComponentsInChildren(ScriptBehaviour)).toEqual([childScript]);
+    expect(parent.getComponentsInChildren(ScriptBehaviour)).toEqual([
+      parentScript,
+      childScript,
+    ]);
+    expect(child.getComponentsInChildren(ScriptBehaviour)).toEqual([
+      childScript,
+    ]);
   });
 });

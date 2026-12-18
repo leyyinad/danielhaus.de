@@ -1,5 +1,8 @@
-import type { LedAnimComponentConfig, LedAnimGeneratorComponent } from './types';
-import { OFF, ON, toggle } from './utils';
+import type {
+  LedAnimComponentConfig,
+  LedAnimGeneratorComponent,
+} from "./types";
+import { OFF, ON, toggle } from "./utils";
 
 export const zero: LedAnimGeneratorComponent = () => OFF;
 
@@ -12,19 +15,21 @@ export const rect =
     const x_rel = x / width;
     const y_rel = y / height;
 
-    return x_rel >= x0 && x_rel < x0 + w && y_rel >= y0 && y_rel < y0 + h ? ON : OFF;
+    return x_rel >= x0 && x_rel < x0 + w && y_rel >= y0 && y_rel < y0 + h
+      ? ON
+      : OFF;
   };
 
 export const blink: LedAnimGeneratorComponent = (
   x: number,
   y: number,
-  { t }: LedAnimComponentConfig
+  { t }: LedAnimComponentConfig,
 ) => (Math.floor(t % 2.0) === 0 ? ON : OFF);
 
 export const blinkEveryOther: LedAnimGeneratorComponent = (
   x: number,
   y: number,
-  { t }: LedAnimComponentConfig
+  { t }: LedAnimComponentConfig,
 ) => {
   const light = Math.floor(t % 2.0) === 0 ? ON : OFF;
   const dark = toggle(light);
@@ -32,24 +37,27 @@ export const blinkEveryOther: LedAnimGeneratorComponent = (
   return x % 2 !== y % 2 ? light : dark;
 };
 
-export const ledTest = (x: number, y: number, { t, width }: LedAnimComponentConfig) =>
-  Math.floor(t % width) === x || Math.floor(t % width) === y ? ON : OFF;
+export const ledTest = (
+  x: number,
+  y: number,
+  { t, width }: LedAnimComponentConfig,
+) => (Math.floor(t % width) === x || Math.floor(t % width) === y ? ON : OFF);
 
 export const lonelyRunner = (
   x: number,
   y: number,
-  { t, i, width, height }: LedAnimComponentConfig
+  { t, i, width, height }: LedAnimComponentConfig,
 ) => (i == Math.floor(t) % (width * height) ? ON : OFF);
 
 const loadImage = (src: string) =>
   new Promise<HTMLImageElement>((resolve, reject) => {
-    if (typeof Image !== 'undefined') {
+    if (typeof Image !== "undefined") {
       const img = new Image();
       img.onload = () => resolve(img);
       img.onerror = reject;
       img.src = src;
     } else {
-      reject(new Error('Server rendering not supported'));
+      reject(new Error("Server rendering not supported"));
     }
   });
 
@@ -60,22 +68,25 @@ export type LedAnimImageConfig = {
 
 export const imageDefaults: LedAnimImageConfig = {
   width: 0,
-  height: 0
+  height: 0,
 };
 
-export const image = (src: string, imageConfig?: LedAnimImageConfig): LedAnimGeneratorComponent => {
+export const image = (
+  src: string,
+  imageConfig?: LedAnimImageConfig,
+): LedAnimGeneratorComponent => {
   let { width, height } = { ...imageDefaults, ...imageConfig };
   let data: number[] = [];
 
   loadImage(src)
     .then((img: HTMLImageElement) => {
-      const canvas = document.createElement('canvas');
+      const canvas = document.createElement("canvas");
       canvas.width = width > 0 ? width : img.width;
       canvas.height = height > 0 ? height : img.height;
 
       [width, height] = [canvas.width, canvas.height];
 
-      const context = canvas.getContext('2d')!;
+      const context = canvas.getContext("2d")!;
       context.drawImage(img, 0, 0, width, height);
       const n = canvas.width * canvas.height;
       data = new Array(n);
@@ -99,7 +110,7 @@ export const image = (src: string, imageConfig?: LedAnimImageConfig): LedAnimGen
 export const plasma: LedAnimGeneratorComponent = (
   x: number,
   y: number,
-  { t, start }: LedAnimComponentConfig
+  { t, start }: LedAnimComponentConfig,
 ) => {
   t += start;
   let v = OFF;
@@ -139,7 +150,7 @@ function snowFrame(x: number, y: number): number {
 export const snow: LedAnimGeneratorComponent = (
   x: number,
   y: number,
-  { t, start }: LedAnimComponentConfig
+  { t, start }: LedAnimComponentConfig,
 ) => {
   t += start;
 

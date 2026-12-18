@@ -1,21 +1,21 @@
-import { UniformType } from '#lib/city/materials/wireframe/material.js';
-import Camera from '#lib/engine/components/camera/camera.js';
-import MeshFilter from '#lib/engine/components/mesh/mesh-filter.js';
-import Environment from '#lib/engine/components/renderer/environment.js';
-import MeshRenderer from '#lib/engine/components/renderer/mesh-renderer.js';
-import Renderer from '#lib/engine/components/renderer/renderer.js';
-import type EngineContext from '#lib/engine/context.js';
-import MatrixStack from '#lib/engine/geom/matrix-stack.js';
-import type Mesh from '#lib/engine/geom/mesh.js';
-import { BufferType } from '#lib/engine/geom/mesh.js';
-import type BaseObject from '#lib/engine/object.js';
-import type Shader from '#lib/engine/renderer/shader.js';
-import Time from '#lib/engine/time.js';
-import { mat4 } from 'gl-matrix';
-import type RenderDriver from '../render-driver';
-import BufferMap from './buffer-map';
-import ShaderCompiler from './shader-compiler';
-import ShaderInfo from './shader-info';
+import { UniformType } from "#lib/city/materials/wireframe/material.js";
+import Camera from "#lib/engine/components/camera/camera.js";
+import MeshFilter from "#lib/engine/components/mesh/mesh-filter.js";
+import Environment from "#lib/engine/components/renderer/environment.js";
+import MeshRenderer from "#lib/engine/components/renderer/mesh-renderer.js";
+import Renderer from "#lib/engine/components/renderer/renderer.js";
+import type EngineContext from "#lib/engine/context.js";
+import MatrixStack from "#lib/engine/geom/matrix-stack.js";
+import type Mesh from "#lib/engine/geom/mesh.js";
+import { BufferType } from "#lib/engine/geom/mesh.js";
+import type BaseObject from "#lib/engine/object.js";
+import type Shader from "#lib/engine/renderer/shader.js";
+import Time from "#lib/engine/time.js";
+import { mat4 } from "gl-matrix";
+import type RenderDriver from "../render-driver";
+import BufferMap from "./buffer-map";
+import ShaderCompiler from "./shader-compiler";
+import ShaderInfo from "./shader-info";
 
 export default class WebGLRenderDriver implements RenderDriver {
   engineContext!: EngineContext;
@@ -29,7 +29,7 @@ export default class WebGLRenderDriver implements RenderDriver {
 
   constructor(public readonly canvas: HTMLCanvasElement) {
     try {
-      this.context = canvas.getContext('webgl2')!;
+      this.context = canvas.getContext("webgl2")!;
     } catch {
       // ignore
     }
@@ -51,7 +51,9 @@ export default class WebGLRenderDriver implements RenderDriver {
     this.engineContext.objects.forEach((o) =>
       o
         .getComponent(Renderer)
-        ?.materials.forEach(({ shader }) => this.compileShader(shader, compiler))
+        ?.materials.forEach(({ shader }) =>
+          this.compileShader(shader, compiler),
+        ),
     );
   }
 
@@ -73,7 +75,10 @@ export default class WebGLRenderDriver implements RenderDriver {
     });
 
     shader.uniforms.forEach(([value, type], key) =>
-      info.uniforms.set(key, [gl.getUniformLocation(info.program!, value)!, type])
+      info.uniforms.set(key, [
+        gl.getUniformLocation(info.program!, value)!,
+        type,
+      ]),
     );
   }
 
@@ -86,7 +91,12 @@ export default class WebGLRenderDriver implements RenderDriver {
       if (mesh == null) continue;
 
       for (const bufferType of mesh.buffers) {
-        this.createBuffer(mesh, bufferType, this.bufferTarget(bufferType), gl.STATIC_DRAW);
+        this.createBuffer(
+          mesh,
+          bufferType,
+          this.bufferTarget(bufferType),
+          gl.STATIC_DRAW,
+        );
       }
     }
   }
@@ -94,7 +104,9 @@ export default class WebGLRenderDriver implements RenderDriver {
   bufferTarget(bufferType: BufferType) {
     const { gl } = this;
 
-    return bufferType !== BufferType.TRIANGLE ? gl.ARRAY_BUFFER : gl.ELEMENT_ARRAY_BUFFER;
+    return bufferType !== BufferType.TRIANGLE
+      ? gl.ARRAY_BUFFER
+      : gl.ELEMENT_ARRAY_BUFFER;
   }
 
   createBuffer(mesh: Mesh, type: BufferType, target: GLenum, usage: GLenum) {
@@ -108,7 +120,7 @@ export default class WebGLRenderDriver implements RenderDriver {
 
       this.buffers.set(mesh, type, buffer);
     } else {
-      console.warn('Buffer', BufferType[type], type, 'is null');
+      console.warn("Buffer", BufferType[type], type, "is null");
     }
   }
 
@@ -234,7 +246,14 @@ export default class WebGLRenderDriver implements RenderDriver {
       gl.bindBuffer(bufferTarget, buffer);
 
       if (bufferType !== BufferType.TRIANGLE) {
-        gl.vertexAttribPointer(attrib, mesh.bufferItemSize(bufferType), gl.FLOAT, false, 0, 0);
+        gl.vertexAttribPointer(
+          attrib,
+          mesh.bufferItemSize(bufferType),
+          gl.FLOAT,
+          false,
+          0,
+          0,
+        );
         gl.enableVertexAttribArray(attrib);
       }
     }
@@ -249,10 +268,10 @@ export default class WebGLRenderDriver implements RenderDriver {
       switch (type) {
         case UniformType.MAT4:
           switch (key) {
-            case 'projection':
+            case "projection":
               gl.uniformMatrix4fv(loc, false, this.projection);
               break;
-            case 'modelView':
+            case "modelView":
               gl.uniformMatrix4fv(loc, false, this.modelView);
               break;
             default:
@@ -261,7 +280,7 @@ export default class WebGLRenderDriver implements RenderDriver {
 
         case UniformType.FLOAT:
           switch (key) {
-            case 'time':
+            case "time":
               gl.uniform1f(loc, Time.time);
               break;
             default:

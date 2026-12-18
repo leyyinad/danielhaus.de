@@ -1,5 +1,5 @@
-import ScriptBehaviour from '../../engine/components/script-behaviour';
-import Time from '../../engine/time';
+import ScriptBehaviour from "../../engine/components/script-behaviour";
+import Time from "../../engine/time";
 
 export default class CameraScript extends ScriptBehaviour {
   offset = 0;

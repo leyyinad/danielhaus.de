@@ -3,18 +3,24 @@
     <h4>Leistungen</h4>
 
     <ul>
-      <li><strong>Effiziente</strong> und <strong>effektive</strong> IT-Lösungen</li>
+      <li>
+        <strong>Effiziente</strong> und <strong>effektive</strong> IT-Lösungen
+      </li>
       <li><strong>Ganzheitliche</strong>, strategische Perspektive</li>
       <li><strong>Kreativität</strong>, Erfahrung und Stil</li>
       <li>Schnelle, <strong>nachhaltige</strong> Softwareentwicklung</li>
-      <li><strong>IT-Security</strong> und <strong>Datenschutz</strong>, DSGVO</li>
+      <li>
+        <strong>IT-Security</strong> und <strong>Datenschutz</strong>, DSGVO
+      </li>
       <li><strong>UX/UI</strong>, 2D/3D-Grafikprogrammierung</li>
       <li><strong>Interaktive</strong>, audiovisuelle, Anwendungen</li>
       <li><strong>Cloud-native</strong>, Web, Mobile, Desktop, Server</li>
       <li>DevOps, CI/CD, TDD</li>
       <li>
-        <strong>Python</strong>, <strong>PHP</strong>, <strong>TypeScript</strong>, JavaScript,
-        <strong>Rust</strong>, Java, HTML5, CSS, WebGL, <strong>SvelteKit</strong>,
+        <strong>Python</strong>, <strong>PHP</strong>,
+        <strong>TypeScript</strong>, JavaScript,
+        <strong>Rust</strong>, Java, HTML5, CSS, WebGL,
+        <strong>SvelteKit</strong>,
         <strong>Angular</strong>,
         <strong>React</strong>
       </li>
@@ -23,7 +29,8 @@
       </li>
       <li>Game Design, Game Development</li>
       <li>
-        <strong>Godot</strong>, <strong>Blender</strong>, <strong>Affinity</strong>,
+        <strong>Godot</strong>, <strong>Blender</strong>,
+        <strong>Affinity</strong>,
         <strong>Logic Pro</strong>
       </li>
     </ul>
@@ -32,7 +39,7 @@
 
 <style>
   section {
-    background-image: url('../images/circuits.jpg');
+    background-image: url("../images/circuits.jpg");
     background-position: center;
     background-size: cover;
     background-color: var(--kashmirgrey-950);
@@ -92,7 +99,7 @@
         background-color: white;
         width: 0.5rem;
         height: 0.5rem;
-        content: '';
+        content: "";
       }
     }
   }

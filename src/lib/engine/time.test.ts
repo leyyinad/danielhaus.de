@@ -1,7 +1,7 @@
-import type EngineContext from '#lib/engine/context.js';
-import Engine from '#lib/engine/engine.js';
-import Time from '#lib/engine/time.js';
-import { describe, expect, it, vi } from 'vitest';
+import type EngineContext from "#lib/engine/context.js";
+import Engine from "#lib/engine/engine.js";
+import Time from "#lib/engine/time.js";
+import { describe, expect, it, vi } from "vitest";
 
 const createStubDriver = () => ({
   engineContext: undefined as unknown as EngineContext,
@@ -12,18 +12,18 @@ const createStubDriver = () => ({
   clear: vi.fn(),
   render: vi.fn(),
   run: vi.fn(),
-  loop: vi.fn()
+  loop: vi.fn(),
 });
 
-describe('time', () => {
-  it('static getters return 0 without an active engine', () => {
+describe("time", () => {
+  it("static getters return 0 without an active engine", () => {
     expect(Engine.currentContext).toBeUndefined();
     expect(Time.time).toBe(0);
     expect(Time.timeDelta).toBe(0);
     expect(Time.frameCount).toBe(0);
   });
 
-  it('static getters read from the active engine', () => {
+  it("static getters read from the active engine", () => {
     const engine = new Engine(createStubDriver());
 
     engine.context.time.time = 1234;
@@ -35,7 +35,7 @@ describe('time', () => {
     expect(Time.frameCount).toBe(7);
   });
 
-  it('static getters follow the activated engine', () => {
+  it("static getters follow the activated engine", () => {
     const a = new Engine(createStubDriver());
     const b = new Engine(createStubDriver());
 
@@ -48,7 +48,7 @@ describe('time', () => {
     expect(Time.time).toBe(100);
   });
 
-  it('instance fields start at zero', () => {
+  it("instance fields start at zero", () => {
     const time = new Time();
     expect(time.time).toBe(0);
     expect(time.timeDelta).toBe(0);

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import City from '#lib/city/index.js';
-  import { onDestroy, onMount } from 'svelte';
+  import City from "#lib/city/index.js";
+  import { onDestroy, onMount } from "svelte";
 
   let canvas: HTMLCanvasElement;
   let city: City | undefined;
@@ -23,13 +23,13 @@
     running = false;
   }
 
-  if (typeof window != 'undefined' && typeof document != 'undefined') {
+  if (typeof window != "undefined" && typeof document != "undefined") {
     const init = () => {
       if (canvas != null && canvas instanceof HTMLCanvasElement) {
         city = new City(canvas);
 
         if (city?.engine != null) {
-          window.addEventListener('resize', resize);
+          window.addEventListener("resize", resize);
           resize();
         }
       }
@@ -39,7 +39,7 @@
 
     const cleanup = () => {
       pause();
-      window.removeEventListener('resize', resize);
+      window.removeEventListener("resize", resize);
       city = undefined;
     };
 

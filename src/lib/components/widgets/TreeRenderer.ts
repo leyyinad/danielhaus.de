@@ -6,7 +6,7 @@ export default class TreeRenderer {
 
   constructor(
     protected readonly canvas: HTMLCanvasElement,
-    protected readonly context: CanvasRenderingContext2D
+    protected readonly context: CanvasRenderingContext2D,
   ) {
     this.resize();
   }
@@ -15,8 +15,8 @@ export default class TreeRenderer {
     this.context.clearRect(0, 0, this.canvas.width, this.canvas.height);
 
     this.context.lineWidth = 1;
-    this.context.strokeStyle = 'white';
-    this.context.fillStyle = '#00c33d';
+    this.context.strokeStyle = "white";
+    this.context.fillStyle = "#00c33d";
 
     const s = this.size;
     const y = -0.5 * s;

@@ -1,9 +1,9 @@
 import type {
   LedAnimAnimatableValue,
   LedAnimComponentConfig,
-  LedAnimGeneratorComponent
-} from './types';
-import { OFF, ON, animate } from './utils';
+  LedAnimGeneratorComponent,
+} from "./types";
+import { OFF, ON, animate } from "./utils";
 
 export const speed =
   (component: LedAnimGeneratorComponent, speed: number) =>
@@ -47,7 +47,7 @@ export type LedAnimReverbConfig = {
 
 export const reverbDefaults: LedAnimReverbConfig = {
   size: 7,
-  mix: 0.5
+  mix: 0.5,
 };
 
 export const reverb =
@@ -77,13 +77,16 @@ export type LedAnimTranslateConfig = {
 export const translateDefaults: LedAnimTranslateConfig = {
   x: 0,
   y: 0,
-  rotate: false
+  rotate: false,
 };
 
 export const translate =
-  (component: LedAnimGeneratorComponent, translateConfig?: LedAnimTranslateConfig) =>
+  (
+    component: LedAnimGeneratorComponent,
+    translateConfig?: LedAnimTranslateConfig,
+  ) =>
   (x: number, y: number, config: LedAnimComponentConfig) => {
-    const cfg = animate(translateDefaults, translateConfig, config, ['x', 'y']);
+    const cfg = animate(translateDefaults, translateConfig, config, ["x", "y"]);
 
     x = x - cfg.x!;
     y = y - cfg.y!;
@@ -108,13 +111,18 @@ export type LedAnimScaleConfig = {
 export const scaleDefaults: LedAnimScaleConfig = {
   sx: 1.0,
   cx: (_t: number, config: LedAnimComponentConfig) => config.width * 0.5,
-  cy: (_t: number, config: LedAnimComponentConfig) => config.height * 0.5
+  cy: (_t: number, config: LedAnimComponentConfig) => config.height * 0.5,
 };
 
 export const scale =
   (component: LedAnimGeneratorComponent, scaleConfig?: LedAnimScaleConfig) =>
   (x: number, y: number, config: LedAnimComponentConfig) => {
-    const cfg = animate(scaleDefaults, scaleConfig, config, ['sx', 'sy', 'cx', 'cy']);
+    const cfg = animate(scaleDefaults, scaleConfig, config, [
+      "sx",
+      "sy",
+      "cx",
+      "cy",
+    ]);
 
     const { sx, cx, cy } = cfg;
     let { sy } = cfg;
@@ -123,7 +131,11 @@ export const scale =
       sy = sx;
     }
 
-    return component(Math.round((x - cx!) / sx + cx!), Math.round((y - cy!) / sy + cy!), config);
+    return component(
+      Math.round((x - cx!) / sx + cx!),
+      Math.round((y - cy!) / sy + cy!),
+      config,
+    );
   };
 
 export type LedAnimRotateConfig = {
@@ -133,16 +145,16 @@ export type LedAnimRotateConfig = {
 };
 
 export const rotateDefaults: LedAnimRotateConfig = {
-  radians: 0.0
+  radians: 0.0,
 };
 
 export const rotate =
   (component: LedAnimGeneratorComponent, rotateConfig?: LedAnimRotateConfig) =>
   (x: number, y: number, config: LedAnimComponentConfig) => {
     const { radians, cx, cy } = animate(rotateDefaults, rotateConfig, config, [
-      'radians',
-      'cx',
-      'cy'
+      "radians",
+      "cx",
+      "cy",
     ]);
 
     const sin = Math.sin(radians);
@@ -154,7 +166,7 @@ export const rotate =
     return component(
       Math.round(x * cos - y * sin + cx!),
       Math.round(x * sin + y * cos + cy!),
-      config
+      config,
     );
   };
 
@@ -168,13 +180,18 @@ export type LedAnimVignetteConfig = {
 };
 
 export const vignetteDefaults: LedAnimVignetteConfig = {
-  size: 1.0 / 8.0
+  size: 1.0 / 8.0,
 };
 
 export const vignette =
-  (component: LedAnimGeneratorComponent, vignetteConfig?: LedAnimVignetteConfig) =>
+  (
+    component: LedAnimGeneratorComponent,
+    vignetteConfig?: LedAnimVignetteConfig,
+  ) =>
   (x: number, y: number, config: LedAnimComponentConfig) => {
-    const { size } = animate(vignetteDefaults, vignetteConfig, config, ['size']);
+    const { size } = animate(vignetteDefaults, vignetteConfig, config, [
+      "size",
+    ]);
     const { width, height } = config;
 
     const cx = size * width;

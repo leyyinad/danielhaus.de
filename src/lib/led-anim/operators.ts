@@ -1,5 +1,8 @@
-import type { LedAnimComponentConfig, LedAnimGeneratorComponent } from './types';
-import { OFF, ON } from './utils';
+import type {
+  LedAnimComponentConfig,
+  LedAnimGeneratorComponent,
+} from "./types";
+import { OFF, ON } from "./utils";
 
 export const add =
   (...components: LedAnimGeneratorComponent[]): LedAnimGeneratorComponent =>
@@ -15,20 +18,26 @@ export const add =
   };
 
 export const subtract =
-  (a: LedAnimGeneratorComponent, b: LedAnimGeneratorComponent): LedAnimGeneratorComponent =>
+  (
+    a: LedAnimGeneratorComponent,
+    b: LedAnimGeneratorComponent,
+  ): LedAnimGeneratorComponent =>
   (x, y, config) =>
     a(x, y, config) - b(x, y, config);
 
 export const multiply =
   (...components: LedAnimGeneratorComponent[]): LedAnimGeneratorComponent =>
   (x, y, config) =>
-    components.map((component) => component(x, y, config)).reduce((val, acc) => (acc *= val));
+    components
+      .map((component) => component(x, y, config))
+      .reduce((val, acc) => (acc *= val));
 
 export const mix =
   (...components: LedAnimGeneratorComponent[]): LedAnimGeneratorComponent =>
   (x, y, config) =>
-    components.map((component) => component(x, y, config)).reduce((val, acc) => val + acc) /
-    components.length;
+    components
+      .map((component) => component(x, y, config))
+      .reduce((val, acc) => val + acc) / components.length;
 
 export const sequence =
   (...sequence: [LedAnimGeneratorComponent, number?][]) =>

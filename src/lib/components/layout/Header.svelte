@@ -1,18 +1,23 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import { onMount } from "svelte";
 
   let img: HTMLImageElement;
 
   onMount(() => {
     setTimeout(() => {
-      img.classList.remove('logo-hidden');
+      img.classList.remove("logo-hidden");
     }, 1);
   });
 </script>
 
 <header>
   <div>
-    <img class="logo logo-hidden" src="dh-logo.svg" alt="dh logo" bind:this={img} />
+    <img
+      class="logo logo-hidden"
+      src="dh-logo.svg"
+      alt="dh logo"
+      bind:this={img}
+    />
   </div>
 </header>
 

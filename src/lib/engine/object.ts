@@ -1,7 +1,7 @@
-import type Component from './components/component';
-import Transform from './components/transform';
-import Engine from './engine';
-import type Scene from './scene/scene';
+import type Component from "./components/component";
+import Transform from "./components/transform";
+import Engine from "./engine";
+import type Scene from "./scene/scene";
 
 export type ComponentConstructor<T extends Component> = new () => T;
 
@@ -15,7 +15,7 @@ export default class BaseObject {
 
   constructor() {
     if (Engine.currentContext == null) {
-      throw new Error('No active engine.');
+      throw new Error("No active engine.");
     }
 
     this.name = this.constructor.name;
@@ -27,7 +27,9 @@ export default class BaseObject {
   }
 
   get children() {
-    return Engine.currentContext!.objects.filter((o) => o.transform.parent === this.transform);
+    return Engine.currentContext!.objects.filter(
+      (o) => o.transform.parent === this.transform,
+    );
   }
 
   static find(name: string) {
@@ -43,7 +45,9 @@ export default class BaseObject {
     components.forEach((component) => this.addComponent(component));
   }
 
-  getComponent<T extends Component>(type: ComponentConstructor<T>): T | undefined {
+  getComponent<T extends Component>(
+    type: ComponentConstructor<T>,
+  ): T | undefined {
     return this.components.find((c) => c instanceof type) as T;
   }
 
@@ -51,11 +55,13 @@ export default class BaseObject {
     return this.components.filter((c) => c instanceof type) as T[];
   }
 
-  getComponentsInChildren<T extends Component>(type: ComponentConstructor<T>): T[] {
+  getComponentsInChildren<T extends Component>(
+    type: ComponentConstructor<T>,
+  ): T[] {
     return this.getComponents(type).concat(
       this.children
         .map((child) => child.getComponentsInChildren(type))
-        .reduce((acc, val) => [...acc, ...val], [])
+        .reduce((acc, val) => [...acc, ...val], []),
     );
   }
 }

@@ -1,4 +1,4 @@
-import Engine from './engine';
+import Engine from "./engine";
 
 export default class Time {
   /*  time since start in ms */

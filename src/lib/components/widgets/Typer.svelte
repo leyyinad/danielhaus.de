@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onDestroy, onMount, type Snippet } from 'svelte';
+  import { onDestroy, onMount, type Snippet } from "svelte";
 
   interface Props {
     children: Snippet;
@@ -8,17 +8,22 @@
     showCursor?: boolean;
   }
 
-  let { children, delay = 100, pauseDelay = 1200, showCursor = true }: Props = $props();
+  let {
+    children,
+    delay = 100,
+    pauseDelay = 1200,
+    showCursor = true,
+  }: Props = $props();
 
   let showContainer = $state(true);
   let container: HTMLSpanElement | undefined = $state(undefined);
-  let text = '';
+  let text = "";
   let count = 0;
-  let currentText = $state('');
+  let currentText = $state("");
   let timer: number | undefined = undefined;
 
   const init = () => {
-    text = container?.innerText ?? '';
+    text = container?.innerText ?? "";
     showContainer = false;
 
     timer = window.setTimeout(loop, 100);
@@ -28,12 +33,12 @@
     const char = text[count];
 
     switch (char) {
-      case '\n':
-        currentText += '<br/>';
+      case "\n":
+        currentText += "<br/>";
         break;
 
-      case ',':
-      case '.':
+      case ",":
+      case ".":
         currentText += `<span class="opacity-25">${char}</span>`;
         break;
 
@@ -46,7 +51,7 @@
     if (count < text.length) {
       let d = delay;
 
-      if (text[count] === ',') {
+      if (text[count] === ",") {
         d += pauseDelay;
       }
 

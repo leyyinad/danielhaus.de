@@ -4,9 +4,9 @@ import {
   vec3,
   type ReadonlyMat4,
   type ReadonlyQuat,
-  type ReadonlyVec3
-} from 'gl-matrix';
-import Component from './component';
+  type ReadonlyVec3,
+} from "gl-matrix";
+import Component from "./component";
 
 export const PI_BY_180 = Math.PI / 180.0;
 
@@ -32,7 +32,12 @@ export default class Transform extends Component {
   }
 
   protected update() {
-    mat4.fromRotationTranslationScale(this._matrix, this._rotation, this._position, this._scale);
+    mat4.fromRotationTranslationScale(
+      this._matrix,
+      this._rotation,
+      this._position,
+      this._scale,
+    );
   }
 
   get matrix(): ReadonlyMat4 {

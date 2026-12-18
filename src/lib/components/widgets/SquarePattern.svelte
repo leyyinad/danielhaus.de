@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import { onMount } from "svelte";
 
   function generateSvg(): string {
     const s = 16,
       sx = 1;
-    let objs = '';
+    let objs = "";
 
     for (let i = -1; i < 8; i++) {
       let y0 = s * (1.5 * i - 1);
@@ -20,21 +20,27 @@
       ${objs}</svg>`;
   }
 
-  function diamond(s: number, x: number, y: number, inset: number, sx: number): string {
+  function diamond(
+    s: number,
+    x: number,
+    y: number,
+    inset: number,
+    sx: number,
+  ): string {
     const r = inset / 2;
 
     const cs = [
       [sx * (x + s), y + r],
       [sx * (x + 2 * s - r), y + s],
       [sx * (x + s), y + 2 * s - r],
-      [sx * (x + r), y + s]
+      [sx * (x + r), y + s],
     ];
 
     return `<path fill="#000" d="
-      M${cs[0].join(' ')}
-      L${cs[1].join(' ')}
-      L${cs[2].join(' ')}
-      L${cs[3].join(' ')}
+      M${cs[0].join(" ")}
+      L${cs[1].join(" ")}
+      L${cs[2].join(" ")}
+      L${cs[3].join(" ")}
       Z
     " />`;
   }
@@ -47,7 +53,9 @@
 </script>
 
 <div
-  style={pattern ? `background-image: url('data:image/svg+xml;base64,${pattern}')` : undefined}
+  style={pattern
+    ? `background-image: url('data:image/svg+xml;base64,${pattern}')`
+    : undefined}
 ></div>
 
 <style>

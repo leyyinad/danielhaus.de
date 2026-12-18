@@ -48,7 +48,7 @@
     background-color: white;
     width: 2.25rem;
     height: 0.5rem;
-    content: '';
+    content: "";
   }
 
   .arr::after {

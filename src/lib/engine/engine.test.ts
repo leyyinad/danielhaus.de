@@ -1,9 +1,9 @@
-import ScriptBehaviour from '#lib/engine/components/script-behaviour.js';
-import type EngineContext from '#lib/engine/context.js';
-import Engine from '#lib/engine/engine.js';
-import BaseObject from '#lib/engine/object.js';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type Camera from './components/camera/camera';
+import ScriptBehaviour from "#lib/engine/components/script-behaviour.js";
+import type EngineContext from "#lib/engine/context.js";
+import Engine from "#lib/engine/engine.js";
+import BaseObject from "#lib/engine/object.js";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import type Camera from "./components/camera/camera";
 
 const createStubDriver = () => ({
   engineContext: undefined as unknown as EngineContext,
@@ -14,7 +14,7 @@ const createStubDriver = () => ({
   clear: vi.fn(),
   render: vi.fn(),
   run: vi.fn(),
-  loop: vi.fn()
+  loop: vi.fn(),
 });
 
 class CountingScript extends ScriptBehaviour {
@@ -42,7 +42,7 @@ class SelfDisableScript extends ScriptBehaviour {
   }
 }
 
-describe('engine', () => {
+describe("engine", () => {
   let driver: ReturnType<typeof createStubDriver>;
   let engine: Engine;
 
@@ -51,7 +51,7 @@ describe('engine', () => {
     engine = new Engine(driver);
   });
 
-  it('creates a context, hands it to the driver and activates it', () => {
+  it("creates a context, hands it to the driver and activates it", () => {
     expect(Engine.currentContext).toBe(engine.context);
     expect(driver.engineContext).toBe(engine.context);
     expect(engine.context.engine).toBe(engine);
@@ -59,30 +59,30 @@ describe('engine', () => {
     expect(engine.throttle).toBe(0);
   });
 
-  it('init delegates to the render driver', () => {
+  it("init delegates to the render driver", () => {
     engine.init();
     expect(driver.init).toHaveBeenCalledOnce();
   });
 
-  it('resize delegates to the render driver', () => {
+  it("resize delegates to the render driver", () => {
     engine.resize();
     expect(driver.resize).toHaveBeenCalledOnce();
   });
 
-  it('viewport updates the camera aspect and delegates', () => {
+  it("viewport updates the camera aspect and delegates", () => {
     engine.context.camera = { aspect: 1 } as Camera;
     engine.viewport(0, 0, 800, 400);
     expect(engine.context.camera!.aspect).toBe(2);
     expect(driver.viewport).toHaveBeenCalledWith(0, 0, 800, 400);
   });
 
-  it('viewport guards against zero height', () => {
+  it("viewport guards against zero height", () => {
     engine.context.camera = { aspect: 1 } as Camera;
     engine.viewport(0, 0, 800, 0);
     expect(engine.context.camera!.aspect).toBe(800);
   });
 
-  it('tick advances the clock and renders', () => {
+  it("tick advances the clock and renders", () => {
     engine.tick(100);
 
     expect(engine.context.time.time).toBe(100);
@@ -92,7 +92,7 @@ describe('engine', () => {
     expect(driver.render).toHaveBeenCalledOnce();
   });
 
-  it('tick measures deltas between frames', () => {
+  it("tick measures deltas between frames", () => {
     engine.tick(100);
     engine.tick(150);
 
@@ -101,7 +101,7 @@ describe('engine', () => {
     expect(engine.context.time.frameCount).toBe(2);
   });
 
-  it('update runs start only once and update on every frame', () => {
+  it("update runs start only once and update on every frame", () => {
     const obj = new BaseObject();
     const script = new CountingScript();
     obj.addComponent(script);
@@ -115,7 +115,7 @@ describe('engine', () => {
     expect(script.updateCount).toBe(2);
   });
 
-  it('update skips disabled behaviours', () => {
+  it("update skips disabled behaviours", () => {
     const obj = new BaseObject();
     const script = new CountingScript();
     script.disable();
@@ -126,7 +126,7 @@ describe('engine', () => {
     expect(script.updateCount).toBe(0);
   });
 
-  it('update skips the update call when start disables the script', () => {
+  it("update skips the update call when start disables the script", () => {
     const obj = new BaseObject();
     const script = new SelfDisableScript();
     obj.addComponent(script);
@@ -136,7 +136,7 @@ describe('engine', () => {
     expect(script.updateCount).toBe(0);
   });
 
-  it('run starts the loop through the driver', () => {
+  it("run starts the loop through the driver", () => {
     engine.run();
     expect(engine.running).toBe(true);
     expect(driver.run).toHaveBeenCalledOnce();
@@ -152,7 +152,7 @@ describe('engine', () => {
     expect(engine.context.time.frameCount).toBe(2);
   });
 
-  it('stop prevents further loop scheduling', () => {
+  it("stop prevents further loop scheduling", () => {
     engine.run();
     const frame = driver.run.mock.calls[0][0] as (time: number) => void;
 

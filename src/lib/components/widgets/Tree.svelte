@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
-  import { quartOut } from 'svelte/easing';
-  import TreeRenderer from './TreeRenderer';
+  import { onMount } from "svelte";
+  import { quartOut } from "svelte/easing";
+  import TreeRenderer from "./TreeRenderer";
 
   interface Props {
     delay?: number;
@@ -67,7 +67,7 @@
   };
 
   const init = () => {
-    const context = canvas?.getContext('2d');
+    const context = canvas?.getContext("2d");
 
     if (context) {
       renderer = new TreeRenderer(canvas, context);

@@ -1,12 +1,12 @@
-import Engine from '../engine';
+import Engine from "../engine";
 
 export default class Scene {
-  constructor(public name = 'Scene') {}
+  constructor(public name = "Scene") {}
 
   getRootObjects() {
     return (
       Engine.currentContext?.objects.filter(
-        (o) => o.scene === this && o.transform.parent == null
+        (o) => o.scene === this && o.transform.parent == null,
       ) ?? []
     );
   }

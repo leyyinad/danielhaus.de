@@ -1,21 +1,21 @@
 <script lang="ts">
-  import { version } from '#lib/version.js';
+  import { version } from "#lib/version.js";
 
-  import SquarePattern from '../widgets/SquarePattern.svelte';
+  import SquarePattern from "../widgets/SquarePattern.svelte";
 
   const decodeLink = (event: Event) => {
     const target = event.currentTarget as HTMLAnchorElement;
 
-    let link = ['before', 'after']
-      .map((s) => window.getComputedStyle(target, `:${s}`).content ?? '')
-      .map((s) => s.replaceAll('"', ''))
-      .join(target.textContent ?? '')
-      .replaceAll(/\s+/gi, '');
+    let link = ["before", "after"]
+      .map((s) => window.getComputedStyle(target, `:${s}`).content ?? "")
+      .map((s) => s.replaceAll('"', ""))
+      .join(target.textContent ?? "")
+      .replaceAll(/\s+/gi, "");
 
-    if (target.classList.contains('phone')) {
-      link = link.replace(/^\+/, '00');
+    if (target.classList.contains("phone")) {
+      link = link.replace(/^\+/, "00");
       link = `tel:${link}`;
-    } else if (target.classList.contains('email')) {
+    } else if (target.classList.contains("email")) {
       link = `mailto:${link}`;
     }
 
@@ -79,12 +79,20 @@
         <div class="links">
           <ul>
             <li>
-              <a href="https://github.com/leyyinad" target="_blank" rel="noopener">
+              <a
+                href="https://github.com/leyyinad"
+                target="_blank"
+                rel="noopener"
+              >
                 <strong>github</strong>.com/leyyinad
               </a>
             </li>
             <li>
-              <a href="https://gitlab.com/leyyinad" target="_blank" rel="noopener">
+              <a
+                href="https://gitlab.com/leyyinad"
+                target="_blank"
+                rel="noopener"
+              >
                 <strong>gitlab</strong>.com/leyyinad
               </a>
             </li>
@@ -102,19 +110,19 @@
 
 <style>
   .no-spam.email::before {
-    content: 'd';
+    content: "d";
   }
 
   .no-spam.email::after {
-    content: 'danielhaus.de';
+    content: "danielhaus.de";
   }
 
   .no-spam.phone::before {
-    content: '+49 170';
+    content: "+49 170";
   }
 
   .no-spam.phone::after {
-    content: '9621919';
+    content: "9621919";
   }
 
   @media (min-width: 768px) {

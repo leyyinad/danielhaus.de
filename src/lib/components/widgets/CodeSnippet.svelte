@@ -1,23 +1,23 @@
 <script lang="ts">
-  import cityGrid from '#lib/city/city-grid.js';
-  import Cube from '#lib/city/models/cube.js';
-  import { Engine } from '#lib/engine/index.js';
-  import WebGLRenderDriver from '#lib/engine/drivers/webgl/webgl-render-driver.js';
-  import Mesh from '#lib/engine/geom/mesh.js';
-  import { onMount } from 'svelte';
-  import EndlessScroller from './EndlessScroller.svelte';
-  import Ticker from './Ticker.svelte';
+  import cityGrid from "#lib/city/city-grid.js";
+  import Cube from "#lib/city/models/cube.js";
+  import { Engine } from "#lib/engine/index.js";
+  import WebGLRenderDriver from "#lib/engine/drivers/webgl/webgl-render-driver.js";
+  import Mesh from "#lib/engine/geom/mesh.js";
+  import { onMount } from "svelte";
+  import EndlessScroller from "./EndlessScroller.svelte";
+  import Ticker from "./Ticker.svelte";
 
   let scripts: string[] = [];
-  let hexCode = '';
+  let hexCode = "";
 
   const init = () => {
     scripts = [
       Engine,
-      [...cityGrid, ...cityGrid, ...cityGrid].join(';'),
+      [...cityGrid, ...cityGrid, ...cityGrid].join(";"),
       Cube,
       WebGLRenderDriver,
-      Mesh
+      Mesh,
     ].map(reformat);
 
     hexCode = hexify(Cube.toString());
@@ -26,16 +26,16 @@
   const reformat = (obj: object | string) =>
     obj
       .toString()
-      .replaceAll(/\s+/g, ' ')
-      .replaceAll(/([{};])/g, '$1\n');
+      .replaceAll(/\s+/g, " ")
+      .replaceAll(/([{};])/g, "$1\n");
 
   const hexify = (str: string) =>
     str
-      .replaceAll(/[\s]+/g, ' ')
-      .split('')
+      .replaceAll(/[\s]+/g, " ")
+      .split("")
       .map((s) => s.codePointAt(0) || 0)
-      .map((s) => (s < 16 ? '0' : '') + s.toString(16))
-      .join(' ');
+      .map((s) => (s < 16 ? "0" : "") + s.toString(16))
+      .join(" ");
 
   onMount(init);
 </script>
@@ -84,7 +84,7 @@
       rgb(0 0 0 / 20%),
       rgb(0 0 0 / 80%)
     );
-    content: '';
+    content: "";
   }
 
   .scroller {

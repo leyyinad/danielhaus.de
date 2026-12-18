@@ -1,4 +1,7 @@
-import type { LedAnimComponentConfig, LedAnimGeneratorComponent } from './types';
+import type {
+  LedAnimComponentConfig,
+  LedAnimGeneratorComponent,
+} from "./types";
 
 export const fade =
   (a: LedAnimGeneratorComponent, b: LedAnimGeneratorComponent) =>

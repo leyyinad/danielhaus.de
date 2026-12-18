@@ -1,8 +1,8 @@
-import { mat4 } from 'gl-matrix';
-import ScriptBehaviour from './components/script-behaviour';
-import EngineContext from './context';
-import type RenderDriver from './drivers/render-driver';
-import type Scene from './scene/scene';
+import { mat4 } from "gl-matrix";
+import ScriptBehaviour from "./components/script-behaviour";
+import EngineContext from "./context";
+import type RenderDriver from "./drivers/render-driver";
+import type Scene from "./scene/scene";
 
 export default class Engine {
   scene!: Scene;
