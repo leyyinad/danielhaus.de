@@ -32,6 +32,13 @@ export default {
 
   test: {
     expect: { requireAssertions: true },
+    coverage: {
+      provider: 'v8',
+      include: ['src/lib/**/*.{js,ts,svelte}'],
+      exclude: ['src/lib/index.ts', 'src/lib/**/*.svelte'],
+      reporter: ['text', 'html'],
+      reportsDirectory: 'coverage'
+    },
     projects: [
       {
         extends: './vite.config.ts',
@@ -44,7 +51,7 @@ export default {
             provider: playwright(),
             instances: [{ browser: 'chromium', headless: true }]
           },
-          include: ['src/**/*.svelte.{test,spec}.{js,ts}'],
+          include: ['src/**/*.svelte.{test,spec}.{js,ts}', 'src/**/*.browser.{test,spec}.{js,ts}'],
           exclude: ['src/lib/server/**']
         }
       },
@@ -54,7 +61,7 @@ export default {
           name: 'server',
           environment: 'node',
           include: ['src/**/*.{test,spec}.{js,ts}'],
-          exclude: ['src/**/*.svelte.{test,spec}.{js,ts}']
+          exclude: ['src/**/*.svelte.{test,spec}.{js,ts}', 'src/**/*.browser.{test,spec}.{js,ts}']
         }
       }
     ]
