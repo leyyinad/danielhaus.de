@@ -28,11 +28,11 @@
   },
   "lint-staged": {
     "*.{js,ts,svelte,html,json,cjs,yaml}": [
-      "prettier --write .",
-      "eslint ."
+      "prettier --write",
+      "eslint"
     ],
     "*.{css,scss}": [
-      "prettier --write ."
+      "prettier --write"
     ]
   },
   "devDependencies": {

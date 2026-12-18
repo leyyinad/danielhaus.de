@@ -3,14 +3,36 @@
   "extends": ["config:recommended", "group:allNonMajor"],
   "packageRules": [
     {
+      "description": "Playwright-Image muss mit @playwright/test synchron bleiben - eigene Group, manuell mergen",
+      "matchManagers": ["regex"],
+      "matchDepNames": ["mcr.microsoft.com/playwright"],
+      "groupName": "Playwright Image",
+      "automerge": false
+    },
+    {
+      "description": "Minor/Patch-Updates automatisch mergen (ausgenommen Playwright-Image)",
       "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "matchPackageNames": ["!mcr.microsoft.com/playwright"],
       "automerge": true,
       "automergeType": "branch"
     },
     {
+      "description": "Dev-Dependencies automatisch mergen",
       "matchDepTypes": ["devDependencies"],
       "automerge": true,
       "automergeType": "branch"
+    }
+  ],
+  "regexManagers": [
+    {
+      "description": "Playwright-Container-Image in build.yaml",
+      "matchFileNames": [".forgejo/workflows/build.yaml"],
+      "matchStrings": [
+        "image: mcr.microsoft.com/playwright:v(?<currentValue>\\d+\\.\\d+\\.\\d+)-noble"
+      ],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "mcr.microsoft.com/playwright",
+      "versioningTemplate": "docker"
     }
   ]
 }

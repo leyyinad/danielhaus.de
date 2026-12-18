@@ -1,5 +1,4 @@
 FROM node:26.15.1-slim AS builder
-RUN ln -sf /usr/share/zoneinfo/Europe/Berlin /etc/timezone
 WORKDIR /app
 COPY package*.json .
 RUN npm ci
@@ -16,12 +15,16 @@ RUN npm run build
 RUN npm prune --omit dev
 
 FROM node:26.15.1-slim
-RUN ln -sf /usr/share/zoneinfo/Europe/Berlin /etc/timezone
+# tzdata fehlt in slim; ohne sie faellt TZ still auf UTC zurueck.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends tzdata \
+    && rm -rf /var/lib/apt/lists/*
+ENV TZ=Europe/Berlin
+USER node
 WORKDIR /app
-COPY --from=builder /app/build build/
-COPY --from=builder /app/node_modules node_modules/
-COPY package.json .
+COPY --chown=node:node --from=builder /app/build build/
+COPY --chown=node:node --from=builder /app/node_modules node_modules/
+COPY --chown=node:node package.json .
 EXPOSE 3000
 ENV NODE_ENV=production
 CMD ["node", "build"]
-

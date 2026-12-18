@@ -15,10 +15,15 @@ concurrency:
   group: promote
   cancel-in-progress: false
 
+# contents: write, weil der Workflow nach main pusht.
+permissions:
+  contents: write
+
 jobs:
   promote:
     name: Promote to production
     runs-on: docker
+    timeout-minutes: 15
 
     container:
       image: code.d7c.de/danielhaus/danielhaus.de:ci
@@ -29,7 +34,7 @@ jobs:
       FILE: .deploy/prod.yaml
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Resolve version
         id: version
