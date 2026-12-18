@@ -101,6 +101,8 @@
           <h2>
             <Typer>Softwareentwickler</Typer>
           </h2>
+        {:else}
+          <h2 class="sr">Softwareentwickler</h2>
         {/if}
       </div>
     {/if}
@@ -260,6 +262,17 @@
     font-weight: 600;
     font-size: 1.875rem;
     line-height: 2.25rem;
+
+    &.sr {
+      clip-path: inset(50%) !important;
+      margin: -1px;
+      border: 0 !important;
+      padding: 0;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      white-space: nowrap !important;
+    }
 
     @media (min-width: 380px) {
       font-size: 2.1rem;
