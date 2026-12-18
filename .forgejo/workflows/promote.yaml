@@ -1,0 +1,107 @@
+name: Promote
+
+# Ein-Klick-Produktion: patcht die Image-Version in .deploy/prod.yaml,
+# committet mit [skip ci] und pusht nach main. Flux deployt die neue
+# Version anschließend automatisch.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Zu deployende Version (z. B. 1.15.0). Standard: neuestes Release."
+        type: string
+
+concurrency:
+  group: promote
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    name: Promote to production
+    runs-on: docker
+
+    container:
+      image: ghcr.io/catthehacker/ubuntu:act-latest
+
+    env:
+      SERVER: ${{ forge.server_url }}
+      IMAGE: code.d7c.de/danielhaus/danielhaus.de
+      FILE: .deploy/prod.yaml
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Resolve version
+        id: version
+        env:
+          INPUT_VERSION: ${{ github.event.inputs.version }}
+        run: |
+          set -euo pipefail
+          VERSION="$INPUT_VERSION"
+          if [ -z "$VERSION" ]; then
+            RELEASES=$(curl --fail-with-body -sS \
+              -H "Authorization: token $GITHUB_TOKEN" \
+              "$SERVER/api/v1/repos/$GITHUB_REPOSITORY/releases")
+            VERSION=$(echo "$RELEASES" | jq -r \
+              '[.[] | select(.tag_name | test("^v?[0-9]+\\.[0-9]+\\.[0-9]+$"))]
+               | max_by(.tag_name | ltrimstr("v") | split(".") | map(tonumber))
+               | .tag_name // empty')
+            if [ -z "$VERSION" ]; then
+              echo "::error::Keine Release-Tags im Repository gefunden." >&2
+              exit 1
+            fi
+          fi
+          VERSION="${VERSION#v}"
+          if ! echo "$VERSION" | grep -qE '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "::error::Ungültige Version: $VERSION" >&2
+            exit 1
+          fi
+          # absichern, dass die Version existiert (und damit auch das Image)
+          if ! curl --fail-with-body -sS -o /dev/null \
+            -H "Authorization: token $GITHUB_TOKEN" \
+            "$SERVER/api/v1/repos/$GITHUB_REPOSITORY/releases/tags/v$VERSION"; then
+            echo "::error::Release v$VERSION existiert nicht." >&2
+            exit 1
+          fi
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - name: Patch prod.yaml
+        id: patch
+        run: |
+          set -euo pipefail
+          ESCAPED_IMAGE=${IMAGE//./\\.}
+          if ! grep -qE "^[[:space:]]*image: ${ESCAPED_IMAGE}:" "$FILE"; then
+            echo "::error::Keine Image-Zeile für $IMAGE in $FILE gefunden." >&2
+            exit 1
+          fi
+          sed -E -i "s|^([[:space:]]*image: ${ESCAPED_IMAGE}):.*|\1:$VERSION|" "$FILE"
+          if git diff --quiet -- "$FILE"; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit and push
+        if: steps.patch.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          REMOTE="https://x-access-token:${GITHUB_TOKEN}@${SERVER#https://}/$GITHUB_REPOSITORY"
+          git config user.name "forgejo-actions"
+          git config user.email "actions@code.d7c.de"
+          git add -- "$FILE"
+          git commit -m "chore(deploy): promote $IMAGE to v$VERSION [skip ci]"
+          if ! git push "$REMOTE" "HEAD:${{ forge.ref }}"; then
+            git fetch "$REMOTE" "${{ forge.ref }}"
+            git rebase FETCH_HEAD
+            git push "$REMOTE" "HEAD:${{ forge.ref }}"
+          fi
+          {
+            echo "### Produktion gepromotet"
+            echo ""
+            echo "- Version: v$VERSION"
+            echo "- Commit: $(git rev-parse --short HEAD)"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: No change
+        if: steps.patch.outputs.changed != 'true'
+        run: echo "Produktion läuft bereits auf v$VERSION — nichts zu tun."

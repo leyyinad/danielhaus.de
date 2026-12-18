@@ -5,9 +5,8 @@ on:
   push:
     branches:
       - main
-      - staging
     paths-ignore:
-      - '.deploy/**'
+      - ".deploy/**"
 
 concurrency:
   group: ${{ forge.workflow }}-${{ forge.ref }}
@@ -16,8 +15,8 @@ concurrency:
 env:
   PUBLIC_GITHUB_REF_NAME: ${{ forge.ref_name }}
   PUBLIC_GITHUB_SHA: ${{ forge.sha }}
-  PUBLIC_GITHUB_RELEASE_VERSION: ''
-  PUBLIC_BUILD_DATE: ''
+  PUBLIC_GITHUB_RELEASE_VERSION: ""
+  PUBLIC_BUILD_DATE: ""
 
 jobs:
   test:
