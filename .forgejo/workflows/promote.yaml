@@ -21,7 +21,7 @@ jobs:
     runs-on: docker
 
     container:
-      image: ghcr.io/catthehacker/ubuntu:act-latest
+      image: code.d7c.de/danielhaus/danielhaus.de:ci
 
     env:
       SERVER: ${{ forge.server_url }}
