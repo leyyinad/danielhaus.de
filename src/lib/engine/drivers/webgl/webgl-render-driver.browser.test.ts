@@ -52,6 +52,7 @@ const addCube = (scene: Scene, enabled = true) => {
 afterEach(() => {
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
+  vi.useRealTimers();
 });
 
 describe('WebGLRenderDriver', () => {
@@ -166,9 +167,11 @@ describe('WebGLRenderDriver', () => {
   });
 
   it('throttles frames with setTimeout', () => {
+    vi.useFakeTimers();
+
     const { driver, engine } = setup();
     engine.throttle = 100;
-    const timeout = vi.spyOn(window, 'setTimeout').mockReturnValue(0);
+    const timeout = vi.spyOn(window, 'setTimeout');
     const raf = vi.spyOn(window, 'requestAnimationFrame').mockImplementation(() => 0);
     const callback = () => {};
 
