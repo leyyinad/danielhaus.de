@@ -8,9 +8,6 @@ metadata:
     environment: development
 spec:
   replicas: 1
-  # securityContext:
-  #runAsNonRoot: true
-  #runAsUser: ?
   selector:
     matchLabels:
       app: danielhaus-de
@@ -28,8 +25,31 @@ spec:
           ports:
             - name: web
               containerPort: 3000
-          # securityContext:
-          #   readOnlyRootFilesystem: true
+          # node-User im Image hat UID 1000 (node:26.15.1-slim)
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            # readOnlyRootFilesystem: true — erst sinnvoll mit emptyDir für /tmp
+          startupProbe:
+            httpGet:
+              path: /health
+              port: web
+            periodSeconds: 5
+            failureThreshold: 12
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: web
+            periodSeconds: 30
+            timeoutSeconds: 3
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: web
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
           resources:
             requests:
               cpu: 10m
