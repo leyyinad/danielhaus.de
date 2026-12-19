@@ -1,8 +1,9 @@
 # Schlanke Base-Image für CI-Jobs in den Forgejo Actions.
 #
 # Stellt bereit:
-#   - Node.js 26 (zum Ausführen der JS-Actions; die exakte Version setzt
-#     actions/setup-node anhand der .nvmrc)
+#   - Node.js 26 (die exakte Version wird hier gepinnt und sollte mit der
+#     .nvmrc übereinstimmen; die Workflows nutzen sie direkt, ohne
+#     actions/setup-node — dessen GitHub-Download hängt sich fest)
 #   - git, jq, curl (checkout, semantic-release, Forgejo-API-Aufrufe)
 #   - Docker CLI (docker/login-, buildx- und build-push-Actions; der Daemon
 #     kommt aus dem gemounteten Socket des Runners)

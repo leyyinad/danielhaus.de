@@ -36,11 +36,10 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
-        with:
-          node-version-file: .nvmrc
-          cache: "npm"
-
+      # Kein actions/setup-node: Das :ci-Image ist node:26.15.1-slim
+      # (siehe ci.Dockerfile) und bringt damit genau die .nvmrc-Version
+      # mit. setup-node würde sie nur erneut von GitHub laden und der
+      # Download hängt sich fest (Run #689: 30 min Timeout).
       - run: npm ci --no-audit --no-fund
 
       - id: semrel

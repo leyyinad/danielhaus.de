@@ -34,10 +34,14 @@ jobs:
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
-        with:
-          node-version-file: .nvmrc
-          cache: "npm"
+
+      # Kein actions/setup-node: Das Playwright-Image bringt Node 26.15.1
+      # (passend zur .nvmrc) samt Browsern mit. setup-node würde sonst
+      # dieselbe Version erneut von GitHub laden — der Download hängt sich
+      # in der Runner-Netzwerkumgebung fest (Run #687: 15 min Timeout).
+      - name: Node-Version prüfen
+        run: node --version && npm --version
+
       - run: npm ci --no-audit --no-fund
       - run: npm run lint
       - run: npm run check
