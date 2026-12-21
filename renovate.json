@@ -26,7 +26,6 @@
   "regexManagers": [
     {
       "description": "Playwright-Container-Image in build.yaml",
-      "matchFileNames": [".forgejo/workflows/build.yaml"],
       "matchStrings": [
         "image: mcr.microsoft.com/playwright:v(?<currentValue>\\d+\\.\\d+\\.\\d+)-noble"
       ],
