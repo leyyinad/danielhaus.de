@@ -4,7 +4,7 @@
   "packageRules": [
     {
       "description": "Playwright-Image muss mit @playwright/test synchron bleiben - eigene Group, manuell mergen",
-      "matchManagers": ["regex"],
+      "matchManagers": ["custom.regex"],
       "matchDepNames": ["mcr.microsoft.com/playwright"],
       "groupName": "Playwright Image",
       "automerge": false
@@ -23,9 +23,11 @@
       "automergeType": "branch"
     }
   ],
-  "regexManagers": [
+  "customManagers": [
     {
       "description": "Playwright-Container-Image in build.yaml",
+      "customType": "regex",
+      "managerFilePatterns": ["^\\.forgejo/workflows/build\\.yaml$"],
       "matchStrings": [
         "image: mcr.microsoft.com/playwright:v(?<currentValue>\\d+\\.\\d+\\.\\d+)-noble"
       ],
