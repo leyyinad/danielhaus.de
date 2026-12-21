@@ -11,9 +11,6 @@ concurrency:
   group: release
   cancel-in-progress: false
 
-# contents: write, weil semantic-release Tags pusht und der Release-API-Call
-# mit $GITHUB_TOKEN authenticated.
-# packages: write, weil der Release-Job Images in die Registry pusht.
 permissions:
   contents: write
   packages: write
@@ -30,11 +27,6 @@ jobs:
     env:
       REGISTRY: code.d7c.de
       ACTIONS_USER: actions
-      # semantic-release pusht den Release-Commit automatisch. Der Husky-
-      # pre-push-Hook (check + vitest) würde dabei im :ci-Image scheitern:
-      # es gibt keine Browser für die Browser-Tests, und die Hooks
-      # duplicieren den parallelen Test-Workflow. HUSKY=0 (husky v9)
-      # deaktiviert die Hooks zur Laufzeit wie auch bei der Installation.
       HUSKY: "0"
 
     steps:
@@ -42,10 +34,6 @@ jobs:
         with:
           fetch-depth: 0
 
-      # Kein actions/setup-node: Das :ci-Image ist node:26.15.1-slim
-      # (siehe ci.Dockerfile) und bringt damit genau die .nvmrc-Version
-      # mit. setup-node würde sie nur erneut von GitHub laden und der
-      # Download hängt sich fest (Run #689: 30 min Timeout).
       - run: npm ci --no-audit --no-fund
 
       - id: semrel

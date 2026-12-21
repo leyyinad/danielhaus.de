@@ -15,7 +15,6 @@ RUN npm run build
 RUN npm prune --omit dev
 
 FROM node:26.15.1-slim
-# tzdata fehlt in slim; ohne sie faellt TZ still auf UTC zurueck.
 RUN apt-get update \
     && apt-get install -y --no-install-recommends tzdata \
     && rm -rf /var/lib/apt/lists/*

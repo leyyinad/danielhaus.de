@@ -12,7 +12,6 @@ concurrency:
   group: ${{ forge.workflow }}-${{ forge.ref }}
   cancel-in-progress: ${{ forge.event_name == 'pull_request' }}
 
-# packages: write, weil der Build-Job Images in die Registry pusht.
 permissions:
   contents: read
   packages: write
@@ -35,10 +34,6 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      # Kein actions/setup-node: Das Playwright-Image bringt Node 26.15.1
-      # (passend zur .nvmrc) samt Browsern mit. setup-node würde sonst
-      # dieselbe Version erneut von GitHub laden — der Download hängt sich
-      # in der Runner-Netzwerkumgebung fest (Run #687: 15 min Timeout).
       - name: Node-Version prüfen
         run: node --version && npm --version
 

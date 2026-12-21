@@ -1,12 +1,5 @@
 name: CI Image
 
-# Baut die schlanke CI-Base-Image (ci.Dockerfile), die von den Jobs in
-# release.yaml, build.yaml und promote.yaml als Container-Image genutzt wird.
-# Läuft nur, wenn sich die Dockerfile oder dieser Workflow ändern, oder manuell.
-#
-# bootstrapping: dieser Workflow selbst läuft noch auf act-latest, damit die
-# :ci-Image neu gebaut werden kann, falls sie einmal kaputt ist.
-
 on:
   push:
     branches:

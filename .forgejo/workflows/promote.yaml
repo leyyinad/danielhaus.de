@@ -1,9 +1,5 @@
 name: Promote
 
-# Ein-Klick-Produktion: patcht die Image-Version in .deploy/prod.yaml,
-# committet mit [skip ci] und pusht nach main. Flux deployt die neue
-# Version anschließend automatisch.
-
 on:
   workflow_dispatch:
     inputs:
@@ -15,7 +11,6 @@ concurrency:
   group: promote
   cancel-in-progress: false
 
-# contents: write, weil der Workflow nach main pusht.
 permissions:
   contents: write
 
