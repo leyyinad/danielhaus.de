@@ -1,18 +1,21 @@
-import { includeIgnoreFile } from "@eslint/compat";
 import prettier from "eslint-config-prettier";
 import svelte from "eslint-plugin-svelte";
-import { defineConfig } from "eslint/config";
+import { defineConfig, includeIgnoreFile } from "eslint/config";
 import globals from "globals";
 import { fileURLToPath } from "node:url";
 import ts from "typescript-eslint";
-const gitignorePath = fileURLToPath(new URL("./.gitignore", import.meta.url));
+
+const gitignore = fileURLToPath(new URL("./.gitignore", import.meta.url));
 
 export default defineConfig(
-  includeIgnoreFile(gitignorePath),
+  includeIgnoreFile(gitignore),
+
   ...ts.configs.recommended,
+
   ...svelte.configs["flat/recommended"],
   prettier,
   ...svelte.configs["flat/prettier"],
+
   {
     languageOptions: {
       globals: {
@@ -21,27 +24,13 @@ export default defineConfig(
       },
     },
   },
+
   {
     files: ["**/*.svelte"],
     languageOptions: {
       parserOptions: {
         parser: ts.parser,
       },
-    },
-  },
-  {
-    files: ["**/*.svelte", "**/*.ts", "**/*.js"],
-    rules: {
-      // TODO: check for updates
-      "svelte/no-navigation-without-resolve": [
-        "error",
-        {
-          ignoreGoto: true,
-          ignoreLinks: true,
-          ignorePushState: false,
-          ignoreReplaceState: false,
-        },
-      ],
     },
   },
 );

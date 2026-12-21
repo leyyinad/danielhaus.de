@@ -53,6 +53,7 @@
             <span>E-Mail</span>
             <a
               href="/"
+              rel="external"
               onfocus={decodeLink}
               onmouseover={decodeLink}
               class="no-spam email"
@@ -63,6 +64,7 @@
             <span>Telefon</span>
             <a
               href="/"
+              rel="external"
               onfocus={decodeLink}
               onmouseover={decodeLink}
               class="no-spam phone"
