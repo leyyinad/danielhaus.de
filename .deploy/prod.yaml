@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
         - name: danielhaus-de
-          image: code.d7c.de/danielhaus/danielhaus.de:1.14.0
+          image: code.d7c.de/danielhaus/danielhaus.de:1.14.1
           imagePullPolicy: Always
           ports:
             - name: web
