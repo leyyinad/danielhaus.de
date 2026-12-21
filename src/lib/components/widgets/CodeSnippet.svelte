@@ -8,8 +8,8 @@
   import EndlessScroller from "./EndlessScroller.svelte";
   import Ticker from "./Ticker.svelte";
 
-  let scripts: string[] = [];
-  let hexCode = "";
+  let scripts: string[] = $state([]);
+  let hexCode = $state("");
 
   const init = () => {
     scripts = [

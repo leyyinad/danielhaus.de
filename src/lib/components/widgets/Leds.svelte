@@ -8,21 +8,32 @@
   import { OFF, ON } from "#lib/led-anim/utils.js";
   import { onDestroy, onMount } from "svelte";
 
-  export let width = 8;
-  export let height = 8;
-  export let gap = 2.0;
-  export let pw = 8.0;
-  export let ph = 8.0;
-  export let delay = 10;
+  interface Props {
+    width?: number;
+    height?: number;
+    gap?: number;
+    pw?: number;
+    ph?: number;
+    delay?: number;
+    fn?: LedAnimGeneratorComponent;
+  }
 
-  export let fn: LedAnimGeneratorComponent = zero;
+  let {
+    width = 8,
+    height = 8,
+    gap = 2.0,
+    pw = 8.0,
+    ph = 8.0,
+    delay = 10,
+    fn = zero,
+  }: Props = $props();
 
   let canvas: HTMLCanvasElement;
   let context: CanvasRenderingContext2D;
 
-  let count = width * height;
-  let resX = width * pw + (width - 1) * gap;
-  let resY = height * ph + (height - 1) * gap;
+  let count = $derived(width * height);
+  let resX = $derived(width * pw + (width - 1) * gap);
+  let resY = $derived(height * ph + (height - 1) * gap);
   let offset = 0;
 
   let running = false;

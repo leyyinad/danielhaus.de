@@ -75,8 +75,7 @@
   <div class="content">
     {#if timelineState.led.active}
       <figure
-        class="profile-image"
-        class:centered={timelineState.led.centered}
+        class={{ "profile-image": true, centered: timelineState.led.centered }}
         style={`opacity: ${timelineState.led.opacity}`}
       >
         <InViewport enter={() => leds?.start()} leave={() => leds?.pause()}>

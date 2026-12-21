@@ -45,7 +45,7 @@
     " />`;
   }
 
-  let pattern: string | undefined;
+  let pattern: string | undefined = $state(undefined);
 
   onMount(() => {
     setTimeout(() => (pattern = btoa(generateSvg())), 10);

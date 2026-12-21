@@ -1,5 +1,5 @@
 <script lang="ts">
-  let y: number;
+  let y: number = $state(0);
 </script>
 
 {#if y < 20}
